@@ -14,3 +14,20 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Files changed:** This list of newly created files; `README.md`, `PROMPT_TO_AGENT.md`, `01_AGENT_SETUP.md`, `03_REFERENCE_RESEARCH.md` updated in this package.
 - **Not done:** No skill installation, GitHub repository creation, external reference capture, application implementation, or deployment performed in this update.
 - **Next action:** Give the updated ZIP to the coding agent; verify tool setup and GitHub status in the actual development environment, then collect owner reference URLs.
+
+## 2026-12-11 — First-run environment, toolkit, repository, and research workspace
+
+- **Phase:** Discovery / tooling setup / reference intake.
+- **Host verified:** OpenCode on Windows 11 Pro (build 10.0.26300), PowerShell 5.1. WSL2 default distribution Ubuntu 24.04.1 LTS, user `bevo`, repo at `/mnt/d/4you_cafe`. No agent CLI is installed inside WSL.
+- **Toolkit installed in WSL2:** `ui-clone-skills` clone at `/home/bevo/dev/ui-clone-skills`, commit `c6dacc7a14ca1bc655dbda99c25cbfd5f0baf3e6` (2026-09-26); `uv sync` and package imports verified.
+- **Dependencies verified:** `uv 0.13.14`, Node `v26.15.0`, npm `11.21.3`, Python `3.12.3`, FFmpeg `N-129876-gaf226e2171-20261211`, ImageMagick `7.1.2-31 Q16-HDRI`, `dssim 3.4.0`, `agent-browser 0.45.0`, Chrome for Testing `159.0.8154.59`.
+- **Browser verified:** `agent-browser doctor` reported 10 pass, 0 warn, 0 fail; opened `https://example.com`, captured a 60 KB screenshot, and closed cleanly. Chrome runs headless in this WSL environment.
+- **Workarounds:** private `libatomic` extraction fixes Node; private `libnspr4`/`libnss3`/`libasound2` extraction fixes Chrome; Windows `.cmd` wrappers expose `agent-browser` and `ui-clone-pipeline`. No `sudo` password was available, so all installs were user-space.
+- **Skills exposed to OpenCode:** copies of `ui-reverse-engineering`, `ui-capture`, and `visual-debug` at `C:\Users\OPT\.agents\skills\`. OpenCode lists all three as available skills. Upstream Claude/Codex plugin hooks are **not active**, so pipeline gates are manual.
+- **GitHub:** created private `Bavleyhesham8/4you-cafe-restaurant`; verified PRIVATE, default branch `main`, remote commit `80bc88af07f46ae0caa3e96a4000d4471e122a11`, matching local `main`. Initial commit contains the brief, brand assets, readiness report, reference intake, `.gitignore`, and design-system workspace. The broken `origin` (`bevo80/4you_cafe`) was left untouched; pushing uses a second remote `4you`. Replacing `origin` awaits owner approval.
+- **Assets measured:** logo `1391×1131` PNG sRGB 8-bit; old-site reference `684×536` WebP sRGB 8-bit. Observed logo palette recorded in `docs/design-system/tokens/README.md` as approximate, not approved.
+- **Files created:** `research/TOOL_READINESS.md`, `research/REFERENCE_URLS.md`, `research/GITHUB_SETUP.md`, `docs/design-system/` (README + tokens/components/motion/accessibility), `.gitignore`.
+- **Files updated:** `DECISION_LOG.md` (D-006 to D-008), this log, `PROJECT_STATE.md`.
+- **Not done:** No inspiration URL supplied yet, so no reference analysis. No production application code, deployment, domain, paid service, or real customer data. No owner questions from the open list have been answered in this block.
+- **Blockers:** owner approval to replace `origin`; confirmation of GitHub owner account; inspiration URLs; open booking/menu questions.
+- **Next action:** ask the three highest-impact booking questions and request the first inspiration URLs; then begin reference intake and synthesis.
