@@ -45,3 +45,14 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Not done:** No production application code, no prototype, no deployment, no real customer data, no final token set. No reference identity, photography, or copy was reused.
 - **Next action:** owner approves the direction (or chooses an alternate), then define the approved token set and build a local prototype. Also collect menu data, currency, opening hours, and availability rules.
 
+## 2026-12-11 — “Gold Hour” approved and token baseline written
+
+- **Phase:** Design direction approved / token baseline ready / prototype awaiting content inputs.
+- **Owner decision:** Selected “Gold Hour” from the three proposed directions.
+- **Tokens:** `docs/design-system/tokens/tokens.css` now defines semantic color (light surfaces plus opt-in dark sections), bilingual font stacks and type scale, spacing, layout, radii including the arch, minimal shadows, motion durations/easings, z-index levels, reduced-motion overrides, and a tracking reset for RTL.
+- **Measured contrast** (recorded in `tokens/README.md`): primary text 16.27:1 light / 17.24:1 dark; secondary 5.66:1 light / 10.39:1 dark; control borders 4.38:1 light / 3.71:1 dark; focus rings 6.41:1 light / 13.28:1 dark.
+- **Corrections found while tokenizing:** the approved bright gold `#C6A15B` is only 2.16:1 on ivory, so it cannot carry small text. Added `--color-accent-text: #8B621F` (4.84:1) for small gold text and kept bright gold for fills and large display. Decorative hairlines also fail UI contrast, so controls use `--color-border-strong`.
+- **Not verified:** font licenses and subsets, real Arabic rendering, numeral style, focus rings over photography. No font claim is made beyond selection.
+- **Not done:** No application code, no prototype, no deployment, no real customer data. No reference asset or layout was reused.
+- **Next action:** request the minimum prototype inputs (menu source, currency, default language, opening hours/slots, photography rights), then build the local prototype and review the token baseline visually.
+

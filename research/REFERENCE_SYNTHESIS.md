@@ -1,7 +1,9 @@
 # 4YOU — Reference Synthesis & Design Direction Proposal
 
 **Date:** 2026-12-11
-**Status:** Proposal only. No design direction is approved and no production code has started.
+**Status:** “Gold Hour” approved by the owner on 2026-12-11. The semantic token baseline is in
+`docs/design-system/tokens/`. No production application code has started; a local prototype is
+the next step once menu and reservation content inputs are confirmed.
 **Evidence:** Seven reference reports under `research/references/REF-01` … `REF-07`.
 
 ## 1. What the references agree on

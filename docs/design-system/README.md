@@ -5,11 +5,10 @@ public menu/reservation experience and the admin dashboard.
 
 ## Status
 
-**Direction proposed, not approved.** Seven references were analyzed on 2026-12-11. The
-recommended direction (“Gold Hour”), alternate directions, palette, typography, and experience
-architecture are in `research/REFERENCE_SYNTHESIS.md`. No production UI has been designed or
-implemented. Everything here is either observed evidence or a proposed default awaiting owner
-approval.
+**Direction approved.** The owner selected “Gold Hour” on 2026-12-11. The synthesis and
+experience architecture are in `research/REFERENCE_SYNTHESIS.md`. A semantic token baseline with
+measured contrast lives in `tokens/tokens.css` and `tokens/README.md`. No production UI has been
+implemented yet; font files, numeral style, and final visual review remain open.
 
 ## Structure
 

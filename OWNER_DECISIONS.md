@@ -26,6 +26,7 @@
 | 2026-12-11 | Admin scope | Admin manages site/menu content, prices, reservations, and confirmation workflow | Confirmed in principle | Exact staff roles and editable settings still open |
 | 2026-12-11 | Address | 4st Shebin, Salah El Din Square, Heliopolis | Supplied | Verify exact spelling and public map location before launch |
 | 2026-12-11 | Business contact digits | 0120445558401002041538 | Supplied, not verified | Likely two numbers; do not publish until split confirmed |
+| 2026-12-11 | Design direction | “Gold Hour” — warm ivory canvas, espresso text, burnished gold, editorial serif + modern bilingual sans, arch and four-point-star motifs | Confirmed | Selected from the three proposed directions. Token baseline derived in `docs/design-system/tokens/`; no production UI yet. |
 
 ## Open questions
 
