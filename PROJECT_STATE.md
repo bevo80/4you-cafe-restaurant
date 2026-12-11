@@ -5,7 +5,7 @@
 **Last updated:** 2026-12-11  
 **Project phase:** Discovery / tooling ready / owner input pending  
 **Production implementation:** Not approved; do not start  
-**Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — initial commit `80bc88a` verified on `main`
+**Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (setup commit `80bc88a`, latest `1d5f7d6`)
 
 ## Current status
 
@@ -73,8 +73,8 @@
 ```text
 CURRENT PHASE: Discovery / tooling ready / owner input pending
 LAST COMPLETED CHECKPOINT: Toolkit verified in WSL2; private repository created, initial commit pushed and verified; readiness/reference/design-system documents added.
-CURRENT BRANCH / COMMIT: main @ 80bc88af07f46ae0caa3e96a4000d4471e122a11
-WORKING TREE: Clean after the setup commit; follow-up documentation updates may be pending at next session start — check `git status`.
+CURRENT BRANCH / COMMIT: main @ 1d5f7d6 (setup commit 80bc88a)
+WORKING TREE: Clean; `main` tracks `4you/main`.
 ACTIVE REFERENCE / FEATURE: No external inspiration URL supplied yet; local brand assets are in assets/.
 FILES TO READ NEXT: AGENTS.md, PROJECT_STATE.md, OWNER_DECISIONS.md, research/TOOL_READINESS.md, research/GITHUB_SETUP.md, 08_UI_UX_INSPIRATION_WORKFLOW.md, 09_DESIGN_SYSTEM_PRINCIPLES.md.
 BLOCKERS: Owner approval to replace broken `origin`; confirmation of GitHub account; inspiration URLs; open booking/menu questions.
