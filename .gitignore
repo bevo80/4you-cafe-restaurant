@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Framework/build output
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment files (never commit real values)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Browser captures and local tooling output
+# See 07_GITHUB_REPOSITORY.md: do not commit downloaded browser captures.
+artifacts/
+browser-captures/
+research/captures/
+research/references/*/evidence/
+tmp/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+supabase/.temp/
+
+# Private business/customer data (never commit)
+private-uploads/
+deposit-proofs/
+reservation-exports/
