@@ -13,7 +13,10 @@
 | 2026-12-11 | Languages | Arabic and English with a language switch | Confirmed | All menu content needs translations; default language still open |
 | 2026-12-11 | Visual identity | Premium / Luxury + modern + creative | Confirmed | Use supplied gold-on-black logo as an identity source, not a rigid full-site palette |
 | 2026-12-11 | Public customer features | Browse the menu and request a table reservation | Confirmed | No online food ordering/checkout specified |
-| 2026-12-11 | Reservation required data | Guest name, party size, and guest-selected arrival time | Confirmed | Reservation date and separate guest contact phone still open |
+| 2026-12-11 | Reservation required data | Guest name, party size, reservation date, and guest-selected arrival time | Confirmed | Owner confirmed both date and time on 2026-12-11 |
+| 2026-12-11 | Guest contact phone | No separate guest contact phone field | Confirmed | Payer phone remains an admin-toggle field; do not add a separate guest phone field by default |
+| 2026-12-11 | Reservation form configuration | Admin can edit the reservation form fields | Confirmed | Exact editable fields and requirement rules still need definition |
+| 2026-12-11 | Deposit transfer timing | Guest transfers before confirmation | Confirmed | Booking remains pending until manual verification; exact before/after-submission presentation is a proposed implementation detail |
 | 2026-12-11 | Deposit configuration | Flat fixed amount per reservation, set by management | Confirmed | Editable in admin; currency still needs confirmation |
 | 2026-12-11 | Deposit evidence controls | Admin can independently turn payer-phone collection and transfer-screenshot upload on/off | Confirmed | When enabled, each corresponding field appears and is required for new requests; either, both, or neither may be enabled |
 | 2026-12-11 | Transfer methods | InstaPay and Vodafone Cash | Confirmed as supplied | No automated payment integration assumed; admin may manage accepted methods |
@@ -28,11 +31,12 @@
 
 - [ ] Confirm whether the business-contact digit string splits into `01204455584` and `01002041538`.
 - [ ] Confirm which number is the main public number.
-- [ ] Should guests provide a separate contact phone number, or is payer phone enough?
-- [ ] Must guest choose reservation date as well as arrival time? Owner explicitly confirmed choosing an arrival time; date picker is not yet explicitly confirmed.
+- [x] Guest chooses both reservation date and arrival time (confirmed 2026-12-11).
+- [x] No separate guest contact phone field (confirmed 2026-12-11); payer phone remains optional per admin toggle.
+- [x] Reservation form fields are editable by the admin (confirmed 2026-12-11); exact editable field list still open.
 - [x] Deposit amount basis: flat fixed amount per reservation, editable by management. Currency still needs confirmation.
 - [x] Payer phone and transfer screenshot: independent admin toggles; each enabled field is required for new reservations.
-- [ ] Does guest transfer before submitting, or after receiving on-screen instructions?
+- [x] Guest transfers before confirmation (confirmed 2026-12-11); manual verification still required.
 - [ ] Should guests see available time slots / table capacity?
 - [ ] Opening hours, weekly closure, booking duration, lead time, cancellation/refund rules.
 - [ ] Menu source, actual categories/items/prices, currency, sizes/add-ons, food photos.
@@ -46,6 +50,8 @@
 - Arabic is the default language; English is available from a clear language switch.
 - Customer booking submission creates `pending_verification`; it never confirms a reservation automatically.
 - The manager manually verifies transfers outside the website.
+- The guest fills date, time, party size, and name, then sees transfer instructions; when evidence collection is enabled, the required proof is attached before final submission. The request then waits for manual verification.
+- Admin-editable reservation form configuration will at minimum control whether payer phone and transfer screenshot are shown/required; the full editable field list is pending definition.
 - Deposit amount and the enabled evidence-field settings are snapshotted when a request is submitted so later admin changes do not alter existing bookings.
 - GitHub repository `4you-cafe-restaurant` is private by default and created in the account already connected to VS Code; do not force-push or commit secrets/customer data.
 - Use a protected `/admin` area on the same domain for version one.

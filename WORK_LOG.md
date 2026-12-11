@@ -31,3 +31,17 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Not done:** No inspiration URL supplied yet, so no reference analysis. No production application code, deployment, domain, paid service, or real customer data. No owner questions from the open list have been answered in this block.
 - **Blockers:** owner approval to replace `origin`; confirmation of GitHub owner account; inspiration URLs; open booking/menu questions.
 - **Next action:** ask the three highest-impact booking questions and request the first inspiration URLs; then begin reference intake and synthesis.
+
+## 2026-12-11 — Owner answers, seven reference analyses, and design direction proposal
+
+- **Phase:** Discovery complete / design direction proposed / implementation not approved.
+- **Owner answers recorded:** guest chooses both reservation date and arrival time; no separate guest contact phone field, and the reservation form must be editable by admin; guest transfers before confirmation.
+- **References received:** four ThemeForest URLs (Delici, Caverta, Tastyc, Blanquette). Added three agent-selected benchmarks at the owner's request: Eleven Madison Park, Dishoom, and Zuma.
+- **Capture:** `agent-browser` at 1440×900 and 390×844, plus scroll states, computed styles, page text, and palette sampling. Evidence is under `tmp/ref/` and is intentionally not committed.
+- **Blocker handled:** ThemeForest’s `preview` host returned a Cloudflare verification page; no bypass was attempted. Public vendor demos were used for DELICI, Tastyc, and Blanquette. Caverta and the three benchmarks loaded directly.
+- **Deliverables:** `research/REFERENCE_URLS.md` updated; individual reports at `research/references/REF-01`–`REF-07`; synthesis and proposed directions at `research/REFERENCE_SYNTHESIS.md`.
+- **Recommended direction:** “Gold Hour” — warm ivory canvas, espresso/charcoal dark sections, burnished gold, Cormorant Garamond + Amiri display, Manrope + IBM Plex Sans Arabic body, arched photography and a four-point-star motif. Alternates: “Midnight Gold” and “Cairo Modern”. All values are proposals, not approved tokens.
+- **UX proposal:** menu-first architecture; sticky category rail; two-column desktop / one-column mobile menu; inline reservation band on home; date/time/party-size flow with deposit instructions and evidence before submission; manual admin verification; admin-editable form fields.
+- **Not done:** No production application code, no prototype, no deployment, no real customer data, no final token set. No reference identity, photography, or copy was reused.
+- **Next action:** owner approves the direction (or chooses an alternate), then define the approved token set and build a local prototype. Also collect menu data, currency, opening hours, and availability rules.
+
