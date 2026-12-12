@@ -3,7 +3,7 @@
 > Update this file at the beginning/end of each work session and after every major phase change. See `10_CONTEXT_CONTINUITY_AND_HANDOFF.md`.
 
 **Last updated:** 2026-12-12  
-**Project phase:** “Gold Hour” local prototype built / visual QA complete / owner review and remaining policy inputs pending  
+**Project phase:** “Gold Hour” local prototype built / visual QA complete / owner review and remaining policy inputs pending; frontend toolkit discovery resumed 2026-12-12
 **Production implementation:** Not started. Local prototype allowed; deployment, domain, and paid services are not approved.  
 **Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (run `git log -1` for latest). Pushes use remote `4you`; the legacy `origin` is broken.
 
@@ -81,7 +81,7 @@
 - Instructions, data status, and pre-launch checklist: `prototype/README.md`.
 - Image/font/menu provenance and licensing limits: `prototype/CREDITS.md`.
 - Visual evidence: `research/prototype-review/` plus local `tmp/proto/` captures (not part of production).
-- The reservation flow is a client-side simulation only: no network submission, storage, notifications, or real guest data.
+- The reservation flow is a client-side simulation: no network submission or notifications. Demo requests are stored in this browser's localStorage and are intended for synthetic testing only.
 
 ## Reference research
 
@@ -112,17 +112,75 @@
 4. Obtain approval to point `origin` at the verified private repository.
 5. Keep decisions and evidence in the repository, not chat.
 
+## Frontend toolkit discovery checkpoint (2026-12-12)
+
+- Read `FRONTEND_AI_TOOLKIT_SETUP.md` as requested. The repository contains a static HTML/CSS/vanilla JS prototype and no package manifest, framework, or production admin application.
+- Existing project-local toolkit files are present in `.opencode/skills/`, `.agents/skills/`, and `.impeccable/`. Their install provenance and all host connections have not been verified in this Codex session. OpenCode config declares Motion MCP, but connection is unverified.
+- Python 3.13.11, Node 24.14.0, and npm 11.9.0 were observed. Local preview at `http://localhost:4173/prototype/` returned HTTP 200. Existing public site remains `https://4you-cafe-restaurant.vercel.app/`.
+- The working tree already contained uncommitted toolkit files and UI edits when inspected; they were preserved. No application files were changed during this discovery checkpoint.
+- Owner now explicitly wants admin-managed menu images/prices, deposit amount, editable page elements/backgrounds, item imagery, and refined motion. This expands the eventual admin scope; current prototype has no authenticated/persistent admin capability.
+- Detailed checkpoint and next action: `docs/frontend/PROGRESS.md`.
+- Added a clearly labeled local admin concept at `prototype/admin.html`. It can edit menu prices/images, home headline/wallpaper, and deposit amount; the local public prototype reads those settings from this browser's localStorage.
+- Admin is demonstration-only: no authentication, server, cross-device persistence, database, or protected image storage. It is not production administration.
+- JavaScript syntax and HTTP page/resource checks pass. Visual/interactions browser test is blocked because `agent-browser` failed to start with `Wsl/Service/E_ACCESSDENIED`.
+- Ran the UI UX Pro Max design-system and focused UX searches, Impeccable source detector, and applied local Emil motion guidance. Kept approved Gold Hour tokens when generic generated suggestions conflicted. Updated motion/component inventories.
+- All 183 menu items now have category-mapped stock-image placeholders; these are not asserted to depict the named dishes and must be replaced with approved item photography before public use.
+- Menu/reservation page heroes now use a subtle local interior photo treatment; admin-controlled home wallpaper uses a dark overlay. High-frequency admin list search does not animate rows.
+- **Exact next action:** open `http://localhost:4173/prototype/admin.html`, `menu.html`, and `reserve.html` at desktop/mobile sizes for visual review; then approve the production stack and provide/approve actual menu photography before building real administration.
+
+## Landing page polish checkpoint (2026-12-12)
+
+- Refined landing hero CTA size, visual hierarchy, focus treatment, and fine-pointer press/hover feedback.
+- Improved the home booking bar controls with larger touch targets, clearer label contrast, stronger dark-surface control borders, keyboard focus rings, and mobile stacking.
+- Recorded the existing tokenized section reveal behavior and new CTA feedback in `docs/design-system/motion/README.md`.
+- Booking fields, placeholder slot policy, and manual reservation confirmation behavior remain unchanged.
+- **Next action:** run static/HTTP smoke checks; review the landing page at mobile and desktop when browser tooling is available.
+
+## Landing surface / interaction checkpoint (2026-12-12)
+
+- Header is now solid espresso with softer corners, improved active/hover contrast, shadow, and a 2px page scroll indicator.
+- Landing hero and signature section have layered warm visual surfaces and restrained 4YOU-derived ornament. Story imagery and dark reservation band remain part of the visual rhythm.
+- Existing scroll reveal behavior is complemented by a one-time section heading accent reveal and optional browser View Transitions between public pages.
+- Reduced-motion overrides keep navigation transitions near instant and remove unnecessary movement. No new runtime dependency.
+- Syntax check, HTTP 200 for home/menu/reserve/CSS, and `git diff --check` pass. Impeccable source detector reports one existing em-dash advisory in `reserve.html`; the new repeating stripe visual was removed after detector feedback.
+- **Next action:** owner visually reviews the local prototype; browser automation remains unavailable in this environment.
+
+## Reservation controls / local admin inbox checkpoint (2026-12-12)
+
+- Admin has independent payer-phone and transfer-proof switches. Enabled fields are shown and required for new demo requests; disabled fields are hidden. Each request snapshots those settings.
+- Demo reservation submissions are stored in browser localStorage and appear in the admin inbox as pending verification. A manager can manually confirm or reject; submission never auto-confirms.
+- Admin can inspect proof image, payer phone, reservation details, notes, and deposit snapshot. Demo proof images are limited to 500KB. The duplicate EGP suffix was fixed.
+- Reservation form/deposit cards have softer shapes and subtle image-backed surfaces.
+- **Limit:** local browser storage only, no authentication/server/database. Use synthetic data only; there is no cross-browser/device sync.
+- JS syntax checks, HTTP 200 for reserve/admin/scripts/CSS, and `git diff --check` passed. Browser interaction remains unverified due to the WSL browser launch failure.
+- **Next action:** check the reserve form with both fields on, phone-only, proof-only, and both off; submit synthetic requests and verify manual status changes in the admin inbox.
+
+## Admin content / glass surfaces checkpoint (2026-12-12)
+
+- Recovered the admin menu list by removing a stale event listener targeting a deleted button. The error had halted the script before fetching menu JSON. Browser storage reads are normalized, and fetch failures now display an explicit message instead of a blank area.
+- Chrome headless confirms 183 items and rendered editor rows. Reserve/admin scripts pass syntax checks; no browser console errors matched on those routes.
+- Public header/footer now have translucent dark glass effects with backdrop blur where supported. The unmodified logo is presented in circular medallions. Reservation choices and admin evidence controls are rounded/circular.
+- Follow-up visual fix: the footer medallion now uses a display copy of the supplied logo with its near-black background made transparent, so the circular frame does not show a rectangular patch or crop the artwork. The owner-provided source remains unchanged. Public page footers now use a new softly blurred warm interior photo. Asset source is linked in `prototype/CREDITS.md`; Unsplash license re-verification remains required before publication.
+- **Next action:** owner reviews the local admin and public pages on desktop/mobile, then test payer-phone/proof toggle modes and manual booking status changes.
+
 ## Handoff snapshot
 
 ```text
-CURRENT PHASE: "Gold Hour" local prototype built / visual QA complete / owner review pending
+CURRENT PHASE: "Gold Hour" local prototype plus browser-only admin/reservation inbox / owner review pending
 LAST COMPLETED CHECKPOINT: Home, menu, and reservation prototype built and QA'd at 1440/390/320 in Arabic and English; docs updated with EGP, Arabic default, menu source, and stock-photo decisions.
 CURRENT BRANCH / COMMIT: main @ latest commit (run `git log -1`)
-WORKING TREE: Check `git status`; the prototype commit should be the latest change.
-ACTIVE FEATURE: Local visual prototype. No production app code exists yet.
+WORKING TREE: Contains uncommitted toolkit, prototype, and documentation changes; inspect `git status` before editing.
+ACTIVE FEATURE: Static local prototype with localStorage menu/editor settings and demo reservation inbox. No production backend/admin app exists.
 FILES TO READ NEXT: AGENTS.md, PROJECT_STATE.md, OWNER_DECISIONS.md, prototype/README.md, prototype/CREDITS.md, research/REFERENCE_SYNTHESIS.md, docs/design-system/tokens/README.md.
 BLOCKERS: Deposit amount, opening hours/slots/capacity, cancellation policy, admin roles/auth, contact publication approval, numeral style, final photography, production stack approval, `origin` approval.
 OWNER INPUT NEEDED: Visual sign-off and the remaining policy/content items above.
-EXACT NEXT ACTION: Present the local prototype for owner review, then record any visual changes and collect the remaining inputs before production planning.
+EXACT NEXT ACTION: Verify local demo booking modes and manual inbox status in a browser; then collect remaining policy inputs and decide the production stack.
 DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic default, EGP, single branch, menu + reservation scope, flat admin-set deposit, independent evidence toggles, receiving number, manual confirmation, date + time, no separate guest phone, admin-editable form, transfer before confirmation, menu source, stock-photo prototype decision, completed tooling/reference research, token baseline, and the built/QA'd local prototype.
 ```
+
+
+## Latest UI checkpoint ? booking bar (2026-12-12)
+
+- Homepage date/time overlap fixed: form tracks are bounded, date input uses stable LTR numeric rendering, and the submit action gets a full row. Tablet and phone layouts progressively reduce to two and one columns.
+- Headless Chrome visual captures confirm separation at 1400px and 700px widths. Phone CSS is in place; visual capture at 390px needs confirmation in the actual page/browser viewport.
+- Exact next action: owner review at the local preview, especially the reservation strip on a phone-sized viewport.

@@ -1,9 +1,9 @@
-# Prototype credits and provenance
+﻿# Prototype credits and provenance
 
 ## Brand assets
 
 - `assets/4you-logo-original.png` (repository root `assets/`) — supplied by the owner.
-  Used unmodified.
+- `prototype/assets/img/4you-logo-medallion.png` — display copy made from the owner's logo by turning the near-black background transparent. The original source remains unchanged.
 
 ## Menu content
 
@@ -24,10 +24,15 @@ request, so the license must be re-verified manually before any public deploymen
 | `hero-dining.jpg` | `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4` | Home hero |
 | `story-chef.jpg` | `https://images.unsplash.com/photo-1568901346375-23c9450c58cd` | Home story |
 | `band-interior.jpg` | `https://images.unsplash.com/photo-1504674900247-0877df9cc836` | Reservation band background |
+| `footer-interior.jpg` | [Glen Brankovic, Unsplash](https://unsplash.com/fr/photos/une-salle-avec-tables-et-chaises-e4B5AvA7Jqo) | Soft, blurred footer background |
 | `accent-dessert.jpg` | `https://images.unsplash.com/photo-1565299624946-b28f40a0ae38` | Unused in the current pages; kept for the next pass |
 | `coffee-cups.jpg` | `https://images.unsplash.com/photo-1554118811-1e0d58224f24` | Unused in the current pages; kept for the next pass |
 
 These are placeholders for design review, not the final 4YOU photography.
+The current menu prototype reuses these five approved-for-prototype stock assets as category
+thumbnails across all 183 entries. The mapping is for visual coverage only; it does not assert that
+the photographed dish is the named menu item. Upload a real approved image for each item before
+public menu use.
 
 ## Fonts
 

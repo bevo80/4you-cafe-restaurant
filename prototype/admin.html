@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>إدارة النموذج | 4YOU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <script defer src="assets/js/admin.js"></script>
+  </head>
+  <body class="admin-page" data-page="admin">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="index.html"><img src="../assets/4you-logo-original.png" alt="4YOU" /><span>استوديو الإدارة</span></a>
+      <div class="admin-top-actions"><span class="demo-pill"><i></i> نموذج محلي تجريبي</span><a class="btn btn--outline" href="index.html">عرض الموقع ↗</a><button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
+    </header>
+    <main class="admin-shell">
+      <aside class="admin-rail" aria-label="أقسام الإدارة"><a class="rail-active" href="#overview">نظرة عامة</a><a href="#menu-editor">القائمة والصور</a><a href="#site-editor">مظهر الموقع</a><a href="#deposit-editor">إعداد الحجز</a></aside>
+      <div class="admin-main">
+        <section class="admin-welcome" id="overview"><div><p class="eyebrow"><span class="star"></span> مساحة إدارة 4YOU</p><h1>كل تفاصيل تجربتك، في مكان واحد.</h1><p>عدّل الأسعار والصور والمحتوى المرئي، ثم شاهد النتيجة على الموقع مباشرة في هذا المتصفح.</p></div><div class="welcome-mark" aria-hidden="true">4</div></section>
+        <div class="admin-notice" role="note"><strong>نسخة عرض محلية:</strong> الإعدادات وطلبات الحجز تُحفظ في هذا المتصفح فقط. لا يوجد تسجيل دخول أو قاعدة بيانات، فلا تستخدمها مع حجوزات أو بيانات عملاء حقيقية.</div>
+        <div class="admin-stats"><article><span>أصناف القائمة</span><strong id="item-total">—</strong></article><article><span>تعديلاتك المحلية</span><strong id="edit-total">0</strong></article><article><span>حالة النموذج</span><strong class="status-ready">جاهز للمعاينة</strong></article></div>
+        <section class="admin-section" id="menu-editor"><div class="section-heading"><div><p class="eyebrow">إدارة المحتوى</p><h2>القائمة والصور</h2><p>حدّث سعر الصنف وأضف صورة من جهازك. تظهر التغييرات في صفحة القائمة بعد الحفظ.</p></div><label class="admin-search"><span class="sr-only">ابحث في القائمة</span><input id="item-search" type="search" placeholder="ابحث عن صنف أو قسم" /></label></div><div class="item-editor-list" id="item-editor-list" aria-live="polite"><p class="editor-empty">جارٍ تحميل أصناف القائمة…</p></div><button class="btn btn--outline load-more" id="load-more" type="button" hidden>عرض المزيد من الأصناف</button></section>
+        <section class="admin-section" id="site-editor"><div class="section-heading"><div><p class="eyebrow">هوية المكان</p><h2>مظهر الصفحة الرئيسية</h2><p>أضف صورة خلفية وعدّل العنوان التقديمي في النموذج المحلي.</p></div></div><div class="settings-grid"><label class="admin-field"><span>عنوان الصفحة الرئيسية</span><input id="home-title" type="text" maxlength="90" placeholder="تجربة بطعم مختلف" /></label><label class="admin-field"><span>خلفية الصفحة الرئيسية</span><input id="home-background" type="url" placeholder="رابط صورة https://…" /><small>استخدم رابط صورة تملك حق استخدامها. الحد الأدنى لنسخة الرفع 500KB.</small></label><label class="admin-field file-field"><span>أو اختر صورة من جهازك</span><input id="background-file" type="file" accept="image/*" /></label><div class="background-preview" id="background-preview"><span>معاينة الخلفية</span></div></div><div class="admin-actions"><button class="btn btn--gold" id="save-site" type="button">حفظ مظهر الصفحة</button><button class="btn btn--quiet" id="clear-background" type="button">إزالة الخلفية</button></div></section>
+        <section class="admin-section" id="deposit-editor"><div class="section-heading"><div><p class="eyebrow">إعدادات الحجز</p><h2>التأمين وبيانات التحويل المطلوبة</h2><p>القيمة ثابتة لكل حجز. اختر بشكل مستقل أي بيانات تريد طلبها من العميل.</p></div></div><div class="deposit-setting"><label class="admin-field"><span>قيمة التأمين (جنيه مصري)</span><div class="price-input"><input id="deposit-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="اتركه فارغًا حتى اعتماد المبلغ" /><b>EGP</b></div></label><p>اختيار رقم الدافع وصورة التحويل مستقل: يمكنك طلب أحدهما فقط، كليهما، أو عدم طلب أي منهما.</p></div><div class="evidence-options"><label class="evidence-option"><input id="collect-payer-phone" type="checkbox" /><span><strong>طلب رقم هاتف الدافع</strong><small>يظهر في نموذج الحجز ويصبح مطلوبًا عند تفعيله.</small></span></label><label class="evidence-option"><input id="require-transfer-proof" type="checkbox" /><span><strong>طلب صورة التحويل</strong><small>يظهر رفع الصورة ويصبح مطلوبًا عند تفعيله.</small></span></label></div><div class="admin-actions"><button class="btn btn--gold" id="save-reservation-settings" type="button">حفظ إعدادات الحجز</button></div></section>
+        <section class="admin-section" id="reservation-inbox"><div class="section-heading"><div><p class="eyebrow">متابعة الحجوزات</p><h2>طلبات الحجز</h2><p>راجع الطلبات التجريبية وغيّر حالتها يدويًا بعد المراجعة.</p></div><span class="inbox-count" id="reservation-count">0 طلبات</span></div><div class="reservation-list" id="reservation-list" aria-live="polite"><p class="editor-empty">لا توجد طلبات حجز بعد.</p></div></section>
+        <footer class="admin-footer"><button class="btn btn--quiet" id="reset-demo" type="button">إعادة ضبط كل تغييرات النموذج</button><span id="save-status" role="status" aria-live="polite"></span></footer>
+      </div>
+    </main>
+  </body>
+</html>

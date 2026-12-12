@@ -23,8 +23,11 @@ directly with `file://` will block that request.
 | `index.html` | Home: hero, six real signature dishes, brand story, inline reservation bar, visit block |
 | `menu.html` | Full menu: 20 real categories, 183 real items, search, sticky category rail, scroll spy |
 | `reserve.html` | Reservation request: date, time, party size, name, notes, optional payer phone and transfer proof, deposit panel, pending-status result |
+| `admin.html` | Local admin concept for menu, page appearance, deposit, evidence-field toggles, and a manual-review reservation inbox |
 | `assets/css/app.css` | Prototype UI built on `docs/design-system/tokens/tokens.css` |
 | `assets/js/site.js` | Arabic/English switching, menu rendering, search, booking bar, form summary |
+| `assets/js/admin.js` | Browser-only local content editor and preview settings |
+| `assets/css/admin.css` | Responsive admin concept styles |
 | `CREDITS.md` | Image, font, and content provenance |
 
 ## Data and policy status
@@ -33,6 +36,10 @@ directly with `file://` will block that request.
   on 2026-12-11. 20 active categories, 183 available items, all with Arabic and English names.
   The source database has **no item descriptions**, so none were invented. Prices are exactly
   as published and still need owner re-verification before launch.
+- **Menu imagery:** every item now receives a local stock-photo thumbnail selected by category to
+  complete the visual prototype. These are illustrative placeholders, not verified photos of each
+  specific dish. Replace them with owner-approved item photography in the admin concept before
+  using the menu publicly.
 - **Currency:** EGP, confirmed by the owner.
 - **Default language:** Arabic, confirmed by the owner.
 - **Time slots:** 12:00–23:00 every 30 minutes are **display placeholders** because opening
@@ -40,8 +47,7 @@ directly with `file://` will block that request.
 - **Deposit amount:** unknown, so the UI says “set by the team” rather than inventing a number.
 - **Receiving number:** `01039052308` is rendered in the prototype per the owner-supplied data.
   It is not approved for public deployment yet.
-- **Reservation form:** payer phone and transfer screenshot are shown with “admin setting”
-  tags to demonstrate the configurable fields. No submission occurs.
+- **Reservation form:** the admin concept independently enables payer-phone collection and transfer-proof upload. Enabled fields are required; disabled fields are hidden.
 - **Confirmation:** the pending → manual review → confirmed sequence reflects the confirmed
   business rule.
 
@@ -51,8 +57,21 @@ directly with `file://` will block that request.
   Menu names come from both language fields in the data.
 - The home booking bar stores date/time/party in `sessionStorage` and prefills the reserve page.
 - The reserve form validates natively, then shows the intended pending-status result. Nothing
-  is sent over the network.
+  is sent over the network. Demo requests are stored in this browser and shown in the admin inbox
+  for a manual confirm/reject action.
 - Motion uses the approved reveal tokens and is disabled under `prefers-reduced-motion`.
+- Landing page section reveals use the existing tokenized opacity/12px-offset system; hero and
+  booking actions use brief fine-pointer feedback, while focus remains visible for keyboard users.
+- The sticky header is a solid espresso surface with rounded lower corners and a subtle scroll
+  progress rule. Home sections use warm layered backgrounds, and public-route navigation uses the
+  browser View Transitions API when available; reduced-motion users receive near-instant changes.
+- The public header/footer now use translucent dark glass surfaces where backdrop blur is supported;
+  the brand artwork sits unaltered inside a circular medallion. Reservation choice controls use
+  rounded pill shapes.
+- The home booking controls use larger tap targets, clearer labels, stronger dark-surface borders,
+  and a visible keyboard focus ring. The reservation policy and placeholder time slots are unchanged.
+- Reservation form inputs also use clearer focus rings, comfortable touch heights, and a more
+  deliberate text-area size to support the same booking flow on phones.
 
 ## Not built yet
 
@@ -70,3 +89,13 @@ directly with `file://` will block that request.
 4. Replace Unsplash imagery with owned or licensed final photography and keep attribution.
 5. Re-verify every menu price and item with the owner.
 6. Rebuild the UI on the approved production stack with server-side validation.
+
+## Local admin concept limits
+
+- Open `http://localhost:4173/prototype/admin.html` while the local server is running.
+- Menu price/image edits, home headline/background, and deposit amount use this browser's `localStorage`; the public prototype reads those values locally.
+- Reservation evidence toggles and demo requests also use local browser storage. Managers can mark a demo request confirmed or rejected; submission itself always stays pending.
+- Evidence settings are snapshotted on each demo request. Uploaded transfer proof is limited to 500KB in the browser-only flow.
+- Uploaded images are restricted to 400KB to reduce browser storage pressure. External background image URLs are accepted as supplied by the owner.
+- This is not authenticated, shared across devices, connected to a database, or suitable for real operations. Do not enter guest data or use it as a production admin. Real management requires an approved stack, server-side auth/authorization, database, and protected media storage.
+- No menu descriptions, reservation rules, payment integrations, or booking policy were changed. Demo booking entries are local test data and do not synchronize to a real service.

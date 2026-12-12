@@ -1,6 +1,84 @@
-# 4YOU — Work Log
+﻿# 4YOU — Work Log
 
 Append meaningful work blocks. Do not log secrets, credentials, guest data, or deposit evidence.
+
+## 2026-12-12 — Admin content recovery and glass/rounded surfaces
+
+- **Owner report:** Menu content disappeared from the admin screen; requested rounded choice controls, glass header/footer, and a circular logo presentation.
+- **Root cause:** After consolidating deposit save actions, `admin.js` still bound a listener to the removed `#save-deposit` button. That null reference threw before the menu JSON fetch. Removed the stale binding, normalized localStorage shapes, hid “load more” until data is ready, and show a clear error if loading fails.
+- **Visual changes:** Added translucent blurred espresso header/footer treatments with fallback-compatible color surfaces. Kept master logo artwork unchanged and placed it in circular frames. Reservation date/time/party choices are pill-shaped; admin evidence switches use circular controls.
+- **Verification:** Headless Chrome rendered the admin page with `item-total` 183 and actual `.editor-item` rows. No browser console errors matched on admin/reserve pages. `node --check` passed for both scripts; `git diff --check` passed. Captured local review screenshots in ignored `tmp/`.
+- **Files changed:** `prototype/admin.html`, `prototype/assets/js/admin.js`, `prototype/assets/css/admin.css`, `prototype/assets/css/app.css`, `prototype/README.md`, `docs/frontend/PROGRESS.md`, `PROJECT_STATE.md`, this log.
+- **Next action:** owner reviews the refreshed admin and public pages at desktop/mobile sizes; confirm the glass surfaces and circular controls match the requested direction.
+
+## 2026-12-12 — Reservation evidence settings and admin review inbox
+
+- **Phase:** Local admin/reservation flow enhancement, requested by owner.
+- **Admin settings:** Added independent payer-phone and transfer-proof checkboxes. On the reserve page each enabled field appears and is required; disabled fields are hidden. Defaults preserve the current demo behavior (both enabled). Instructions adapt when proof upload is off.
+- **Submission flow:** A demo request is stored in this browser's localStorage, snapshots the evidence settings and deposit amount, and appears pending in the admin inbox. Admin can open the proof image, review payer phone/details/notes, and explicitly confirm or reject. No automatic confirmation.
+- **Visual fixes:** Removed duplicated EGP label; softened reservation form/deposit panel geometry, added a subtle local interior image layer, and improved proof upload/inbox cards.
+- **Limits:** Local browser only; no login/server/database or cross-device sync. Synthetic data only. Transfer proof is limited to 500KB in this demo.
+- **Docs updated:** `prototype/README.md`, `PROJECT_STATE.md`, `docs/frontend/PROGRESS.md`, this log.
+- **Verification:** `node --check` passed for `site.js` and `admin.js`; HTTP 200 for reserve/admin pages and both scripts plus CSS; `git diff --check` passed. Manual browser interaction remains blocked by the earlier WSL `E_ACCESSDENIED`.
+- **Next action:** in a working browser, validate phone-only/proof-only/both-off modes, submit synthetic requests, and confirm/reject them from the inbox.
+
+## 2026-12-12 — Landing surface, navigation, and scroll interaction pass
+
+- **Phase:** Landing page polish based on owner visual feedback and screenshot.
+- **Changes:** Reworked the top navigation as a solid espresso bar with softer rounded lower corners, clearer nav contrast/current state, quieter shadow, and a thin gold page-progress rule. Added layered warm hero lighting, a low-contrast oversized 4 motif, richer signature section surface, and a supporting ring motif in the dark story section. Improved button states and keyboard focus.
+- **Interaction/motion:** Existing reveal observer now has a complementary heading accent reveal. Added a passive `requestAnimationFrame`-throttled scroll-progress update and progressive-enhancement View Transitions for multi-page navigation. Transitions are short and reduced-motion overrides make them near instant. No new animation package.
+- **Business behavior:** No content or reservation rules changed.
+- **Documentation:** Updated `docs/design-system/motion/README.md` and `prototype/README.md`.
+- **Verification:** `node --check prototype/assets/js/site.js` passed. HTTP 200 for home, menu, reserve, and CSS. `git diff --check` passed. Impeccable detector now reports only the existing em-dash density advisory in `reserve.html`; a repeating-stripe advisory from an early texture draft was removed.
+- **Visual QA limitation:** Browser review is still blocked by the recorded WSL browser launch failure.
+- **Next action:** Run checks and leave the localhost preview available for owner review.
+
+## 2026-12-12 — Landing hero, calls to action, and booking controls
+
+- **Phase:** Local prototype refinement, following owner request.
+- **Guidance:** Continued the project-approved Gold Hour tokens and existing reveal system; followed local UI UX Pro Max and Emil motion guidance from the prior toolkit pass. No new library or package.
+- **Changes:** Refined hero CTA sizes/hierarchy and fine-pointer feedback; improved home booking-bar spacing, touch targets, label contrast, input/select borders, dark-surface focus rings, and responsive stacking. Added focus offsets and scroll margins for the section sequence. Documented section reveals and control motion in `docs/design-system/motion/README.md` and `prototype/README.md`.
+- Reservation form text fields and textarea now share the stronger visible focus treatment and larger mobile touch heights.
+- **Behavior preserved:** Booking still collects the same date/time/party size, transfers to the existing reservation page, and keeps the existing pending/manual-confirmation rule. Placeholder time options remain placeholders.
+- **Verification:** Pending static checks and HTTP smoke checks for the landing and reservation pages. Browser visual review remains unavailable due to the recorded WSL browser error.
+- **Next action:** run syntax/HTTP checks and confirm working-tree diff; inspect the landing page at mobile and desktop when browser automation is available.
+
+## 2026-12-12 — Cross-page visual, imagery, and motion refinement
+
+- **Phase:** Toolkit-guided local prototype enhancement.
+- **Skills/tools used:** UI UX Pro Max `--design-system` plus focused UX searches; Impeccable source detector; local Emil `animate` and `review-animations` guidance. Existing approved Gold Hour tokens remained the source of truth because generic search colors/fonts did not fit the owner-approved direction. No package/runtime dependency added.
+- **UI changes:** Added local stock category thumbnails to all menu rows and admin editor rows; per-item admin uploads override placeholders. Added a low-contrast interior-photo background to menu and reservation page heroes. Custom homepage wallpaper uses a dark overlay to preserve foreground readability. Improved responsive admin list presentation and focus/hover treatments.
+- **Motion decision:** Removed entrance animation from frequently refreshed admin list rows; search should not replay decorative motion across many results. Motion remains subtle and CSS-based, with reduced-motion handling.
+- **Content honesty:** The five existing Unsplash assets are reused as category-level visual placeholders across 183 items. They are not verified images of each named dish. README and credits now state this limitation.
+- **Design docs updated:** `docs/design-system/motion/README.md`, `docs/design-system/components/README.md`, `prototype/README.md`, `prototype/CREDITS.md`, and `docs/frontend/PROGRESS.md`.
+- **Verification:** UI UX Pro Max returned relevant results for image optimization and reduced motion. Impeccable detector reports one pre-existing advisory: em-dash density in `prototype/reserve.html`; no blocking source findings. `node --check` passed for both scripts. Local HTTP requests to home, menu, reservation, admin, and an image asset returned 200.
+- **Visual check limitation:** `agent-browser` remains unavailable (`Wsl/Service/E_ACCESSDENIED`); responsive browser screenshots and live interaction checks have not been performed.
+- **Next action:** owner visually reviews the local pages on desktop/mobile; then replace placeholder item images with approved dish photography and make a production-stack decision before building secure administration.
+
+## 2026-12-12 — Built local admin interaction prototype
+
+- **Phase:** Local prototype extension; owner approved starting implementation with “okay start make that”.
+- **Design workflow:** Read the project-local Motion skill entrypoint. The configured MCP skill workflow could not be invoked in this Codex session; kept motion small and CSS-based with a reduced-motion alternative.
+- **UI:** Added `prototype/admin.html` and `prototype/assets/css/admin.css` with responsive local admin concept: menu editor/search, inline EGP price edits, per-item image upload, homepage headline/wallpaper, deposit setting, preview, save/reset feedback, and explicit browser-only demo notice.
+- **Behavior:** Added `prototype/assets/js/admin.js`. Settings are stored in browser localStorage; uploaded images are capped at 400KB. Updated `prototype/assets/js/site.js` so local changes reflect in the public prototype menu, home hero, and deposit panel. Added a home-footer link and documented limits in `prototype/README.md`.
+- **Compatibility:** No runtime package or paid tool/service added. Existing menu source, bilingual item labels, and manual reservation confirmation rule remain unchanged.
+- **Verification:** `node --check` passed for `admin.js` and `site.js`; HTTP 200 for admin page, admin script, and menu fixture. `agent-browser --help` could not run: `Wsl/Service/E_ACCESSDENIED`, so visual/interaction checks remain outstanding.
+- **Limitations:** This is not secure or multi-user administration; no auth, server persistence, database, or protected media storage exists. No production deployment.
+- **Files changed:** `prototype/admin.html`, `prototype/assets/css/admin.css`, `prototype/assets/js/admin.js`, `prototype/assets/js/site.js`, `prototype/assets/css/app.css`, `prototype/index.html`, `prototype/README.md`, `docs/frontend/PROGRESS.md`, `PROJECT_STATE.md`, this log.
+- **Next action:** Owner reviews the local admin at `http://localhost:4173/prototype/admin.html`; capture browser QA when a working browser environment is available; production admin requires a production stack decision.
+
+## 2026-12-12 — Frontend toolkit discovery resumed and local preview verified
+
+- **Phase:** Toolkit execution / discovery checkpoint; no application edits in this block.
+- **Task spec:** Read `FRONTEND_AI_TOOLKIT_SETUP.md` and reviewed project context, design system, and prototype documentation.
+- **Stack observed:** Static HTML, CSS, and vanilla JavaScript under `prototype/`; no `package.json` or lockfile, so no framework or project package manager is present. Python 3.13.11, Node 24.14.0, npm 11.9.0 observed.
+- **Agent/tooling observed:** This session runs as Codex. Existing `.opencode/skills/`, `.agents/skills/`, `.impeccable/`, and OpenCode MCP config were found. Motion MCP is declared but its connection was not verified; install provenance/host discovery for skills remains unverified. No installer or network install was run.
+- **Repository state:** branch `main`, HEAD `2433cea`. Pre-existing modifications to token CSS and prototype HTML/CSS/JS plus untracked toolkit/setup files were preserved. No destructive operation or commit performed.
+- **Preview:** Started local Python HTTP server on port 4173; `http://127.0.0.1:4173/prototype/` returned HTTP 200. Public existing site is `https://4you-cafe-restaurant.vercel.app/`.
+- **Owner direction added:** future admin should edit menu images/prices, deposit amount, and page elements/backgrounds; each menu item should support imagery and motion should feel refined. These are requirements, not yet implemented admin functionality. Current app has no authenticated admin or backend, and production architecture remains undecided.
+- **Files changed:** added `docs/frontend/PROGRESS.md`; updated `PROJECT_STATE.md` and this log.
+- **Not done:** No admin page, backend, runtime dependency, toolkit install, MCP connection verification, deployment, or application UI change was completed in this block.
+- **Next action:** review the pre-existing uncommitted changes and select a clearly labeled local admin prototype path or record a production stack decision before implementing real administration.
 
 ## 2026-12-11 — Brief expansion: UI/UX research, design system, and continuity
 
@@ -74,3 +152,17 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Not done:** Backend, database, admin authentication/dashboard, real availability/capacity, server-side validation, notifications, deposit-proof storage, production fonts, final photography, deployment. No real guest data handled.
 - **Next action:** Owner reviews the local prototype visually; then collect deposit amount, opening hours/bookable slots, cancellation/refund policy, admin roles/auth, contact-number publication approval, numeral style, and final photography before production planning.
 
+
+## Footer logo and imagery refinement (2026-12-12)
+
+- Fixed logo presentation by preserving the owner-provided source and creating a display copy with the near-black background transparent; placed it in a padded circular medallion on all three public pages without masking the artwork.
+- Replaced the footer's sharp food-table photo with a new warm restaurant-interior image softened by blur and a dark overlay for readable text.
+- Added the image's Unsplash source and use note to `prototype/CREDITS.md`. It is for local prototype review; verify the Unsplash license manually before public use.
+- Local home page, logo display copy, and footer photo return HTTP 200. A headless Chrome footer capture at 1365×700 confirms the full logo is visible in its round medallion and the new warm image is softened behind readable text. `git diff --check` passes.
+
+
+## Responsive booking date control (2026-12-12)
+
+- Fixed the homepage reservation bar's narrow-column overflow by using three bounded field tracks and placing the submit button on its own full-width row. At tablet and phone breakpoints the fields reduce to two columns, then one column.
+- Set the native date input to left-to-right numeric layout with bounded width and compact responsive text, so its calendar icon and date value stay inside the control in RTL pages.
+- Captured the reservation band in headless Chrome at 1400px and 700px widths; the date and time controls have separate, non-overlapping boxes. The phone layout is governed by the single-column breakpoint; its local capture fixture did not reflect the app viewport accurately, so phone visual confirmation remains open.

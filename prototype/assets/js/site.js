@@ -4,8 +4,25 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const html = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollBehavior = () => (reducedMotion.matches ? "auto" : "smooth");
 
   html.classList.add("js");
+
+  let scrollFrame = 0;
+  const updateScrollChrome = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      const maxScroll = Math.max(1, html.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      html.style.setProperty("--scroll-progress", `${progress * 100}%`);
+      $(".site-header")?.classList.toggle("is-scrolled", window.scrollY > 12);
+      scrollFrame = 0;
+    });
+  };
+  window.addEventListener("scroll", updateScrollChrome, { passive: true });
+  window.addEventListener("resize", updateScrollChrome, { passive: true });
+  updateScrollChrome();
 
   /* ---------------------------------------------------------------- i18n */
   const I18N = {
@@ -95,10 +112,10 @@
       "reserve.summary": "ملخص الطلب",
       "reserve.summaryEmpty": "اختر التاريخ والوقت وعدد الضيوف.",
       "reserve.submit": "إرسال طلب الحجز",
-      "reserve.formNote": "هذا نموذج تصميم أولي؛ لن تُرسل بياناتك إلى أي جهة.",
+      "reserve.formNote": "نموذج محلي تجريبي؛ يُحفظ الطلب في هذا المتصفح ويظهر في صندوق الإدارة التجريبي.",
       "reserve.resultTitle": "تم تسجيل الطلب (نموذج)",
-      "reserve.resultBody": "في النسخة النهائية سيصل طلبك إلى الإدارة بحالة «بانتظار مراجعة الدفع»، ثم يتم تأكيده يدويًا.",
-      "reserve.resultNote": "لم يتم إرسال أي بيانات في هذا النموذج.",
+      "reserve.resultBody": "تم حفظ طلبك في نموذج العرض المحلي بحالة انتظار المراجعة. لا يُعد الحجز مؤكدًا حتى تراجعه الإدارة يدويًا.",
+      "reserve.resultNote": "حُفظ الطلب في هذا المتصفح فقط، ولن يظهر على أجهزة أخرى.",
       "reserve.newRequest": "طلب آخر",
       "reserve.step1": "تم الإرسال",
       "reserve.step1Body": "وصل طلبك إلى الإدارة.",
@@ -200,10 +217,10 @@
       "reserve.summary": "Request summary",
       "reserve.summaryEmpty": "Choose a date, time, and party size.",
       "reserve.submit": "Send reservation request",
-      "reserve.formNote": "This is a design prototype; your details are not sent anywhere.",
+      "reserve.formNote": "Local demo only: this request is stored in this browser and appears in its demo admin inbox.",
       "reserve.resultTitle": "Request recorded (prototype)",
-      "reserve.resultBody": "In the final version your request would reach the team as “Pending payment review”, then be confirmed manually.",
-      "reserve.resultNote": "No data was sent in this prototype.",
+      "reserve.resultBody": "Your request is saved in this local demo and is awaiting review. It is not confirmed until a manager reviews it manually.",
+      "reserve.resultNote": "This request is stored only in this browser and will not appear on other devices.",
       "reserve.newRequest": "New request",
       "reserve.step1": "Submitted",
       "reserve.step1Body": "Your request reaches the team.",
@@ -447,6 +464,48 @@
       .replace(/\s+/g, " ")
       .trim();
 
+  const readDemoSettings = () => {
+    try { return JSON.parse(localStorage.getItem("4you-prototype-settings-v1")) || {}; }
+    catch { return {}; }
+  };
+
+  function applyDemoSettings() {
+    const settings = readDemoSettings();
+    const evidence = settings.reservationOptions || { payerPhone: true, transferProof: true };
+    const phoneField = $('[data-evidence-field="payerPhone"]');
+    const proofField = $('[data-evidence-field="transferProof"]');
+    const phoneInput = $('#res-phone');
+    const proofInput = $('#res-proof');
+    if (phoneField) phoneField.hidden = !evidence.payerPhone;
+    if (phoneInput) phoneInput.required = Boolean(evidence.payerPhone);
+    if (proofField) proofField.hidden = !evidence.transferProof;
+    if (proofInput) proofInput.required = Boolean(evidence.transferProof);
+    const depositInstructions = $(".deposit-card [data-i18n='reserve.depositNote']");
+    if (depositInstructions && !evidence.transferProof) {
+      depositInstructions.textContent = lang === "ar"
+        ? "حوّل قيمة التأمين على الرقم أعلاه. سيبقى الطلب معلقًا حتى تراجع الإدارة التحويل يدويًا."
+        : "Transfer the deposit to the number above. The request stays pending until the team reviews the transfer manually.";
+    }
+    const title = settings.site?.title;
+    if (title && document.body.dataset.page === "home") {
+      const heading = $(".hero h1");
+      if (heading) heading.textContent = title;
+    }
+    const background = settings.site?.background;
+    if (background && document.body.dataset.page === "home") {
+      const hero = $(".hero");
+      if (hero) {
+        hero.style.setProperty("--demo-hero-image", `url("${background.replaceAll('"', '%22')}")`);
+        hero.classList.add("demo-wallpaper");
+      }
+    }
+    if (settings.deposit) {
+      const amount = $(".deposit-amount strong");
+      if (amount) amount.textContent = price(settings.deposit);
+    }
+  }
+  applyDemoSettings();
+
   const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (char) => {
       const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -456,6 +515,29 @@
   function currentQuery() {
     return normalize($("#menu-search")?.value || "");
   }
+
+  const CATEGORY_IMAGES = {
+    soup: "assets/img/band-interior.jpg",
+    salad: "assets/img/hero-dining.jpg",
+    appetizer: "assets/img/accent-dessert.jpg",
+    sandwich: "assets/img/story-chef.jpg",
+    burger: "assets/img/story-chef.jpg",
+    pasta: "assets/img/accent-dessert.jpg",
+    pizza: "assets/img/accent-dessert.jpg",
+    meat: "assets/img/hero-dining.jpg",
+    chicken: "assets/img/story-chef.jpg",
+    tea: "assets/img/coffee-cups.jpg",
+    coffee: "assets/img/coffee-cups.jpg",
+    juice: "assets/img/accent-dessert.jpg",
+    cocktail: "assets/img/coffee-cups.jpg",
+    smoothie: "assets/img/accent-dessert.jpg",
+    frappe: "assets/img/coffee-cups.jpg",
+    milkshake: "assets/img/coffee-cups.jpg",
+    icecream: "assets/img/accent-dessert.jpg",
+    dessert: "assets/img/accent-dessert.jpg",
+    drinks: "assets/img/coffee-cups.jpg",
+    shisha: "assets/img/band-interior.jpg",
+  };
 
   function renderRail() {
     const rail = $("#category-rail");
@@ -515,7 +597,7 @@
     let shown = 0;
     const sections = [];
 
-    MENU.categories.forEach((category, index) => {
+    MENU.categories.forEach((category) => {
       const items = category.items.filter((item) => {
         if (!query) return true;
         return normalize(item.nameAr).includes(query) || normalize(item.nameEn).includes(query);
@@ -528,22 +610,29 @@
       section.dataset.slug = category.slug;
       section.id = `cat-${category.slug}`;
 
+      const demoItems = readDemoSettings().items || {};
       const rows = items
         .map(
-          (item) => `
-            <article class="menu-item">
+          (item) => {
+            const edit = demoItems[item.nameEn] || {};
+            const itemPrice = edit.price ?? item.price;
+            const image = edit.image || CATEGORY_IMAGES[category.slug] || "assets/img/hero-dining.jpg";
+            return `
+            <article class="menu-item menu-item--illustrated">
+              <img class="menu-item-image" src="${escapeHtml(image)}" alt="" loading="lazy" width="96" height="72">
               <div class="menu-item-row">
                 <h3>${escapeHtml(lang === "ar" ? item.nameAr : item.nameEn)}</h3>
                 <span class="leader" aria-hidden="true"></span>
-                <span class="price">${price(item.price)}</span>
+                <span class="price">${price(itemPrice)}</span>
               </div>
-            </article>`
+            </article>`;
+          }
         )
         .join("");
 
       section.innerHTML = `
         <div class="menu-section-head">
-          <span class="index">${String(index + 1).padStart(2, "0")}</span>
+          <span class="mark star" aria-hidden="true"></span>
           <h2>${escapeHtml(lang === "ar" ? category.nameAr : category.nameEn)}</h2>
           <span class="count">${itemCountLabel(items.length)}</span>
         </div>
@@ -581,6 +670,10 @@
           ...data,
           total: data.categories.reduce((sum, category) => sum + category.items.length, 0),
         };
+        const edits = readDemoSettings().items || {};
+        MENU.categories.forEach((category) => category.items.forEach((item) => {
+          if (edits[item.nameEn]?.price !== undefined) item.price = edits[item.nameEn].price;
+        }));
         return MENU;
       });
     return menuLoading;
@@ -623,13 +716,17 @@
           rail.addEventListener("click", (event) => {
             const chip = event.target.closest(".chip");
             if (!chip) return;
+            if (search && search.value) {
+              search.value = "";
+              renderMenu();
+            }
             setActiveChip(chip.dataset.target);
             if (chip.dataset.target === "all") {
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.scrollTo({ top: 0, behavior: scrollBehavior() });
               return;
             }
             const target = document.getElementById(`cat-${chip.dataset.target}`);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (target) target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
           });
         }
       })
@@ -726,13 +823,65 @@
       if (!reserveForm.reportValidity()) return;
       if (!result) return;
 
-      fillResult();
+      const settings = readDemoSettings();
+      const evidence = settings.reservationOptions || { payerPhone: true, transferProof: true };
+      let requests = [];
+      try { requests = JSON.parse(localStorage.getItem("4you-demo-reservations-v1") || "[]"); }
+      catch { requests = []; }
+      const proof = fileInput?.files?.[0];
+      const saveRequest = (proofData = "") => {
+        const request = {
+          id: `R-${Date.now().toString(36).toUpperCase()}`,
+          createdAt: new Date().toISOString(),
+          status: "pending_verification",
+          date: dateInput?.value || "",
+          time: timeSelect?.value || "",
+          party: partySelect?.value || "",
+          name: nameInput?.value.trim() || "",
+          notes: reserveForm.elements.notes?.value.trim() || "",
+          payerPhone: evidence.payerPhone ? (reserveForm.elements.payer_phone?.value || "") : "",
+          proof: evidence.transferProof ? proofData : "",
+          evidenceEnabled: evidence,
+          deposit: settings.deposit || "",
+        };
+        requests.unshift(request);
+        try {
+          localStorage.setItem("4you-demo-reservations-v1", JSON.stringify(requests));
+          fillResult();
+          const resultBody = $('#reserve-result [data-i18n="reserve.resultBody"]');
+          if (resultBody) resultBody.textContent = lang === "ar"
+            ? "تم حفظ طلبك في نموذج العرض المحلي بحالة انتظار المراجعة. لا يُعد الحجز مؤكدًا حتى تراجعه الإدارة يدويًا."
+            : "Your request is saved in this local demo and is awaiting review. It is not confirmed until a manager reviews it manually.";
+          const resultNote = $("#reserve-result .result-note");
+          if (resultNote) resultNote.textContent = lang === "ar"
+            ? "حُفظ هذا الطلب في المتصفح الحالي فقط، ولن يظهر على أجهزة أخرى."
+            : "This request is stored only in this browser and will not appear on other devices.";
+          if (layout) layout.hidden = true;
+          result.hidden = false;
+          const panel = result.querySelector(".result-panel");
+          if (panel) panel.focus({ preventScroll: true });
+          (panel || result).scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+        } catch {
+          const formNote = $(".form-note");
+          if (formNote) formNote.textContent = lang === "ar"
+            ? "تعذر حفظ الطلب في مساحة هذا المتصفح. جرّب صورة أصغر أو أعد المحاولة."
+            : "This browser could not store the request. Try a smaller image or submit again.";
+        }
+      };
 
-      if (layout) layout.hidden = true;
-      result.hidden = false;
-      const panel = result.querySelector(".result-panel");
-      if (panel) panel.focus({ preventScroll: true });
-      (panel || result).scrollIntoView({ behavior: "smooth", block: "start" });
+      if (proof && evidence.transferProof) {
+        if (proof.size > 500 * 1024) {
+          const formNote = $(".form-note");
+          if (formNote) formNote.textContent = lang === "ar" ? "حجم الصورة يجب أن يكون أقل من 500KB في هذا النموذج المحلي." : "The image must be smaller than 500KB in this local demo.";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => saveRequest(String(reader.result));
+        reader.onerror = () => { const formNote = $(".form-note"); if (formNote) formNote.textContent = lang === "ar" ? "تعذر قراءة الصورة. اخترها مرة أخرى." : "Could not read the image. Please choose it again."; };
+        reader.readAsDataURL(proof);
+      } else {
+        saveRequest();
+      }
     });
 
     const again = $("#new-request");
@@ -741,9 +890,11 @@
         result.hidden = true;
         if (layout) layout.hidden = false;
         reserveForm.reset();
+        sessionStorage.removeItem("4you-booking");
         if (fileName) fileName.textContent = t("reserve.noFile");
         refreshSummary();
-        reserveForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        reserveForm.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+        dateInput?.focus({ preventScroll: true });
       });
     }
   }
@@ -753,6 +904,7 @@
     lang = next === "en" ? "en" : "ar";
     localStorage.setItem(LANG_KEY, lang);
     applyStaticTranslations();
+    applyDemoSettings();
     updateTimeAndPartyOptions();
     if (MENU) {
       renderRail();
@@ -770,5 +922,6 @@
 
   /* --------------------------------------------------------------- Init */
   applyStaticTranslations();
+  applyDemoSettings();
   updateTimeAndPartyOptions();
 })();
