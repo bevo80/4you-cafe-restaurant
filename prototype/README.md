@@ -16,6 +16,14 @@ Then open `http://localhost:4173/prototype/`.
 A server is required because the menu page fetches `../content/menu.json`; opening the HTML
 directly with `file://` will block that request.
 
+## Static client-preview deployment
+
+For a Vercel static preview, set **Root Directory** to `prototype`, **Framework Preset** to
+`Other`, leave the overridden **Build Command** empty, and use `.` as the **Output Directory**.
+The `assets/css/tokens.css` and `content/menu.json` files are local deployment copies of the
+repository sources under `docs/design-system/tokens/` and `content/`; keep them synchronized
+when those sources change. This lets the preview run without requesting files outside its root.
+
 ## What exists
 
 | Page | Purpose |

@@ -1,8 +1,8 @@
-@import url("../../../docs/design-system/tokens/tokens.css");
+@import url("./tokens.css");
 
 /* ==========================================================================
    4YOU — Gold Hour prototype
-   Consumes semantic tokens from docs/design-system/tokens/tokens.css.
+   Consumes the deployment-local token copy; source: docs/design-system/tokens/tokens.css.
    No hard-coded brand colors below this point.
    ========================================================================== */
 

@@ -1,0 +1,222 @@
+/*
+ * 4YOU Cafe & Restaurant — semantic design tokens
+ *
+ * Direction: "Gold Hour" (owner-approved 2026-12-11).
+ * Source of truth for the public site and the admin area.
+ *
+ * Rules:
+ * - Components consume semantic tokens only; do not hard-code hex values,
+ *   spacing, radii, durations, or z-index values elsewhere.
+ * - Logical CSS properties only (`margin-inline`, `inset-inline`, `text-align: start`).
+ * - Latin display lines and Arabic display lines need different leading; both tokens exist.
+ * - Contrast pairs are documented in ./README.md and were measured, not estimated.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Brand primitives (from the supplied logo) ---------------------- */
+  --brand-black: #020100;
+  --brand-bronze-deep: #592b07;
+  --brand-bronze: #6d4c1e;
+  --brand-amber-dark: #9f6010;
+  --brand-amber: #ac6e1e;
+  --brand-gold-muted: #c7a143;
+  --brand-gold-sand: #d9af54;
+  --brand-gold: #db9d21;
+  --brand-gold-pale: #f5e59b;
+  --brand-gold-light: #f6d560;
+  --brand-cream: #e5dbbd;
+
+  /* ---- Color: light surfaces (default) -------------------------------- */
+  --color-canvas: #f7f1e7;
+  --color-surface: #fffbf4;
+  --color-surface-raised: #ffffff;
+  --color-surface-inverse: #100d0a;
+
+  --color-text-primary: #191410;
+  --color-text-secondary: #6b5d4f;
+  --color-text-subtle: #776a5b;
+  --color-text-on-inverse: #f7f1e7;
+  --color-text-inverse-secondary: #c9bcaa;
+
+  --color-border: #d9cbb7;          /* decorative hairlines only */
+  --color-border-strong: #7e6e5a;   /* inputs, controls, focusable boundaries */
+
+  --color-accent: #c6a15b;          /* fills, large display accents */
+  --color-accent-strong: #a97c2f;   /* large text / large icons on light */
+  --color-accent-text: #8b621f;     /* small gold text on light surfaces */
+  --color-accent-soft: #efe2c8;     /* chips, quiet badges (use primary text) */
+  --color-on-accent: #191410;       /* text/icons on --color-accent */
+
+  --color-success: #2f6b4f;
+  --color-warning: #8a5a00;
+  --color-danger: #8c2f2f;
+  --color-focus: #7a4e00;
+
+  --color-disabled-bg: #eadfce;
+  --color-disabled-text: #6b5d4f;
+  --color-overlay: rgb(16 13 10 / 0.56);
+
+  /* ---- Color: dark sections ------------------------------------------ */
+  --color-dark-canvas: #100d0a;
+  --color-dark-surface: #1b1611;
+  --color-dark-text-primary: #f7f1e7;
+  --color-dark-text-secondary: #c9bcaa;
+  --color-dark-text-subtle: #a99b89;
+  --color-dark-border: #3a3026;
+  --color-dark-border-strong: #7a6a57;
+  --color-dark-accent: #e2c07a;
+  --color-dark-accent-strong: #f0d49a;
+  --color-dark-focus: #f3d28a;
+  --color-dark-success: #8fd3ae;
+  --color-dark-warning: #f0c97a;
+  --color-dark-danger: #f0a6a6;
+
+  /* ---- Typography: families ------------------------------------------ */
+  /* Families are selected; files, licenses, subsets, and rendering are not yet verified. */
+  --font-display-latin: "Cormorant Garamond", "Times New Roman", serif;
+  --font-display-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-body-latin: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* ---- Typography: weights ------------------------------------------- */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Typography: sizes --------------------------------------------- */
+  --text-display-1: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
+  --text-display-2: clamp(2.25rem, 1.7rem + 2.8vw, 3.75rem);
+  --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --text-h2: clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;         /* 11px — absolute floor for functional labels */
+  --text-price: 1rem;
+
+  /* ---- Typography: leading ------------------------------------------- */
+  --leading-display-latin: 1.05;
+  --leading-display-arabic: 1.4;
+  --leading-heading-latin: 1.15;
+  --leading-heading-arabic: 1.45;
+  --leading-body: 1.7;
+  --leading-tight: 1.3;
+
+  /* ---- Typography: tracking ------------------------------------------ */
+  --tracking-label: 0.14em;
+  --tracking-label-wide: 0.18em;
+  --tracking-none: 0;              /* use for Arabic and for all Arabic labels */
+
+  /* ---- Spacing ------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 10rem;
+
+  /* ---- Layout -------------------------------------------------------- */
+  --content-max: 82.5rem;          /* 1320px */
+  --measure: 38rem;                /* comfortable prose width */
+  --grid-columns: 12;
+  --gutter: clamp(1.5rem, 4vw, 4rem);
+  --section-space: clamp(3rem, 7vw, 8rem);
+  --section-space-lg: clamp(4rem, 10vw, 10rem);
+  --safe-inline-start: env(safe-area-inset-left, 0px);
+  --safe-inline-end: env(safe-area-inset-right, 0px);
+
+  /* ---- Shape --------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+  --arch: 999px 999px 0 0;         /* derived from the logo's cup/flourish curve */
+  --border-hairline: 1px;
+  --border-strong: 2px;
+
+  --shadow-raised: 0 1px 2px rgb(25 20 16 / 0.06), 0 8px 24px rgb(25 20 16 / 0.06);
+  --shadow-dialog: 0 24px 64px rgb(16 13 10 / 0.24);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-reveal: 480ms;
+  --duration-image: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger-step: 60ms;
+  --reveal-distance: 12px;
+  --hover-image-scale: 1.03;
+
+  /* ---- Layering ------------------------------------------------------ */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-dropdown: 300;
+  --z-overlay: 400;
+  --z-dialog: 500;
+  --z-toast: 600;
+
+  /* Breakpoints (documented, not usable as custom properties in media queries):
+   * 30rem / 480px  — small phone
+   * 48rem / 768px  — large phone, small tablet
+   * 64rem / 1024px — tablet / small laptop
+   * 80rem / 1280px — desktop
+   */
+}
+
+/* Dark sections. Apply to a section or an admin surface, not the whole page by default. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: var(--color-dark-canvas);
+  --color-surface: var(--color-dark-surface);
+  --color-surface-raised: #241e18;
+  --color-text-primary: var(--color-dark-text-primary);
+  --color-text-secondary: var(--color-dark-text-secondary);
+  --color-text-subtle: var(--color-dark-text-subtle);
+  --color-border: var(--color-dark-border);
+  --color-border-strong: var(--color-dark-border-strong);
+  --color-accent: var(--color-dark-accent);
+  --color-accent-strong: var(--color-dark-accent-strong);
+  --color-accent-text: var(--color-dark-accent);
+  --color-on-accent: #191410;
+  --color-success: var(--color-dark-success);
+  --color-warning: var(--color-dark-warning);
+  --color-danger: var(--color-dark-danger);
+  --color-focus: var(--color-dark-focus);
+  --color-disabled-bg: #2a231d;
+  --color-disabled-text: #a99b89;
+  --color-overlay: rgb(0 0 0 / 0.64);
+}
+
+/* Arabic script carries its own vertical rhythm; never apply Latin tracking to it. */
+[dir="rtl"] {
+  --tracking-label: 0;
+  --tracking-label-wide: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-reveal: 1ms;
+    --duration-image: 1ms;
+    --stagger-step: 0ms;
+    --reveal-distance: 0px;
+    --hover-image-scale: 1;
+  }
+}

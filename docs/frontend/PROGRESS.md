@@ -70,3 +70,4 @@
 - Review the full diff and existing toolkit setup, then make a documented local admin prototype plan that clearly labels browser-only behavior. Do not represent localStorage edits as a secure production admin system.
 
 - Booking bar responsive fix: date input no longer competes with the time field in a cramped four-track row. Field columns are bounded, date text/calendar use stable LTR rendering, and the submit button moves to a full row; tablet and phone breakpoints stack fields progressively. Headless captures reviewed at 1400px and 700px.
+- Vercel preview fix: the screenshot showed HTML/images without styles. The CSS depended on tokens in `docs/` outside the Vercel `prototype` root; made the deployed root self-contained with a synchronized token copy and menu JSON copy, and fixed the admin logo to use its local asset. Local HTTP returns 200 for app CSS, tokens, menu JSON, and the logo. Remote deployment is still pending.

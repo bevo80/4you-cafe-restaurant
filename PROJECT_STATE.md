@@ -184,3 +184,42 @@ DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic
 - Homepage date/time overlap fixed: form tracks are bounded, date input uses stable LTR numeric rendering, and the submit action gets a full row. Tablet and phone layouts progressively reduce to two and one columns.
 - Headless Chrome visual captures confirm separation at 1400px and 700px widths. Phone CSS is in place; visual capture at 390px needs confirmation in the actual page/browser viewport.
 - Exact next action: owner review at the local preview, especially the reservation strip on a phone-sized viewport.
+
+
+## Vercel investigation / deployment authorization (2026-12-12)
+
+- Owner requested deployment under Vercel account `Bavleyhesham8` after sharing a 404 screenshot for `4you-cafe-restaurant-three.vercel.app`. Deployment is now owner-authorized, subject to inspecting the destination/build settings first.
+- Workspace has a static site in `prototype/`, no local Vercel project link/CLI/config. Recorded source URL is `4you-cafe-restaurant.vercel.app`, different from screenshot.
+- Vercel connection is not active yet; owner needs to authorize the surfaced Vercel connection request. No remote deployment was changed.
+- Exact next action: after connection, inspect the Vercel project's deployment status, domain assignment, and root/output directory; publish the prototype to the requested account only after confirming destination.
+
+
+## Client preview scope confirmed (2026-12-12)
+
+- Owner clarified the requested Vercel deployment is a preview for a client, not production booking operations. Deployment is authorized after verifying the target project/settings.
+- Still blocked on Vercel account connection: connector is not linked and local `npx vercel whoami` failed while installing dependencies. No deployment has been created or changed.
+- Exact next action: authorize Vercel connection as `Bavleyhesham8`, inspect the existing project and build/root settings, then deploy and verify the preview URL.
+
+
+## Vercel access follow-up (2026-12-12)
+
+- Vercel app now reports installed with one `Primary` connection. This workspace has no exposed Vercel project/deployment actions, so I cannot inspect the account's live settings directly.
+- Vercel CLI fallback failed with `ENOSPC` during package download; no CLI setup or deployment occurred.
+- Likely configuration to verify: this repository's site entry is `prototype/index.html`; if the Vercel project root is the repository root, its Root Directory should be `prototype`. This is a hypothesis until checked against the project's Build and Deployment settings/logs.
+- Exact next action: review screenshots of Build and Deployment settings and latest Build Logs, or free disk space so the Vercel CLI can be installed and authenticated.
+
+
+## Vercel 404 configuration recommendation (2026-12-12)
+
+- Exact Root Directory: `prototype` (the static site's `index.html`, pages, and assets are there).
+- Static-site settings to verify: Framework Preset `Other`; Build Command override enabled and empty; Output Directory `.` because there is no `public/` folder inside `prototype/`. Vercel applies Root Directory changes on the next deployment.
+- Direct dashboard actions remain unavailable in this coding session. Retrying Vercel CLI failed with `ENOSPC`; C: and D: have effectively no free space. No settings or deployment changed.
+- Next: owner saves those project settings and redeploys, then shares Build Logs if the URL still fails.
+
+
+## Vercel preview styling follow-up (2026-12-12)
+
+- The screenshot's unstyled appearance is explained by an app.css token import outside the Vercel `prototype` root. Updated the stylesheet to load a bundled token copy, bundled the menu JSON required by existing fetches, and fixed the admin logo to use a local asset.
+- Copies match the source token/menu files by SHA-256; local HTTP checks for CSS, tokens, menu JSON, and logo returned 200. The required project Root Directory remains `prototype`, Framework `Other`, blank build command, Output Directory `.`.
+- Changes are local only; no remote Vercel redeploy yet. Vercel API actions are unavailable in this session and CLI install is blocked by no free disk space.
+- Exact next action: push the self-contained preview fix to the GitHub repo connected to Vercel, then verify the redeployment and client URL.

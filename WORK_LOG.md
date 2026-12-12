@@ -166,3 +166,45 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - Fixed the homepage reservation bar's narrow-column overflow by using three bounded field tracks and placing the submit button on its own full-width row. At tablet and phone breakpoints the fields reduce to two columns, then one column.
 - Set the native date input to left-to-right numeric layout with bounded width and compact responsive text, so its calendar icon and date value stay inside the control in RTL pages.
 - Captured the reservation band in headless Chrome at 1400px and 700px widths; the date and time controls have separate, non-overlapping boxes. The phone layout is governed by the single-column breakpoint; its local capture fixture did not reflect the app viewport accurately, so phone visual confirmation remains open.
+
+
+## Vercel 404 review and requested deployment (2026-12-12)
+
+- Owner shared a screenshot of `4you-cafe-restaurant-three.vercel.app` returning Vercel `404 NOT_FOUND`; requested review and deployment under the `Bavleyhesham8` account.
+- Compared against project records: documented current menu source is `4you-cafe-restaurant.vercel.app` (without `-three`); this workspace has a static prototype under `prototype/`, no Vercel CLI, no `.vercel` link, and no root `vercel.json`.
+- Vercel public error guidance lists incorrect/retired deployment URLs, missing resources, and project output/build configuration among 404 causes. Exact project cause is unknown without access to its dashboard/deployment logs.
+- Vercel integration is available but not connected. A connection request has been surfaced to the owner; no deployment or Vercel setting was changed.
+- Next: connect Vercel as `Bavleyhesham8`; inspect the project, latest deployment, and root/output settings; then publish the approved prototype after verifying the target.
+
+
+## Client preview scope confirmed (2026-12-12)
+
+- Owner confirmed the intent is to publish a client-review preview under Vercel account `Bavleyhesham8`, not launch real booking operations. This authorizes the preview deployment once the target project/settings are inspected.
+- Vercel plugin remains unconnected; surfaced connection request needs owner authorization. A Vercel CLI `whoami` attempt via `npx` failed during dependency installation and did not establish account access. No deploy was run.
+- Next: owner connects Vercel; inspect existing project/domain and build output settings; deploy the prototype preview and verify its URL.
+
+
+## Vercel account connection confirmed; project access unavailable (2026-12-12)
+
+- Owner confirmed connecting Vercel. App status now reports installed and a `Primary` linked account with identity/offline scopes. No project/deployment operation tools are exposed in this coding session, so project settings and logs cannot be read directly yet.
+- Fallback `npx vercel --version` failed with `ENOSPC` while downloading CLI packages; no Vercel CLI was installed and no deployment was run.
+- Local repo structure has `prototype/index.html`, while repository root has no `index.html`, `.vercel` link, or `vercel.json`. If the Vercel project's Root Directory points at the repository root, set it to `prototype` and redeploy; verify this against the dashboard/logs before changing it.
+- Next: inspect screenshots of Project Settings ? Build and Deployment and the latest Deployment ? Build Logs, or restore disk space and authenticate the Vercel CLI.
+
+
+## Vercel static-site settings identified (2026-12-12)
+
+- Rechecked local site entry: `prototype/index.html` exists; no root `index.html`, no `public/`, no `package.json` in `prototype/`. The correct Vercel Root Directory is exactly `prototype`.
+- Based on Vercel's current build docs for a no-build static site: Framework Preset `Other`; enable Build Command override and leave it empty; with no `public/` folder, serve the project root (`.`) as Output Directory. A next deployment is required for changed root settings to apply.
+- Retried Vercel CLI; npm failed with `ENOSPC` while downloading packages. Both C: and D: report effectively 0 GB free. No deployment was changed.
+- Exact next action for owner: set the values above in Project Settings ? Build and Deployment, save, then redeploy; share Build Logs if it still returns 404.
+
+
+## Self-contained Vercel static preview assets (2026-12-12)
+
+- Owner shared the deployed screenshot; HTML and dish photo rendered, while design styling appeared absent.
+- Root cause found in source: `app.css` imported tokens from `../../../docs/...`, outside the configured `prototype` deploy root. Static Vercel output rooted at `prototype` cannot serve that external token path.
+- Made the prototype root self-contained: copied the semantic token source to `prototype/assets/css/tokens.css`, changed the app import to `./tokens.css`, copied public menu data to `prototype/content/menu.json` for existing `../content/menu.json` fetches, and updated the admin logo to a bundled medallion asset. Documented Vercel settings and sync source in `prototype/README.md`.
+- Token and menu copies match their source files by SHA-256. Local HTTP returned 200 for app.css, tokens.css, prototype menu JSON, and logo. `git diff --check` passed after trimming generated trailing blanks.
+- No Vercel redeploy has occurred: this session has no project deployment actions; CLI install failed due `ENOSPC` and both C:/D: report effectively no free space.
+- Next: push these changes to the GitHub repository linked to the Vercel project, then verify the generated deployment URL and CSS/data assets.
