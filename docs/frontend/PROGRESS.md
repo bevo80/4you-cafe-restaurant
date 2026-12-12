@@ -71,3 +71,5 @@
 
 - Booking bar responsive fix: date input no longer competes with the time field in a cramped four-track row. Field columns are bounded, date text/calendar use stable LTR rendering, and the submit button moves to a full row; tablet and phone breakpoints stack fields progressively. Headless captures reviewed at 1400px and 700px.
 - Vercel preview fix: the screenshot showed HTML/images without styles. The CSS depended on tokens in `docs/` outside the Vercel `prototype` root; made the deployed root self-contained with a synchronized token copy and menu JSON copy, and fixed the admin logo to use its local asset. Local HTTP returns 200 for app CSS, tokens, menu JSON, and the logo. Remote deployment is still pending.
+
+- Vercel preview fix pushed in `fbb2a62` to `Bavleyhesham8/4you-cafe-restaurant`. Preview root, app CSS, token CSS, menu JSON, and reservation route all returned HTTP 200; visual browser capture after deploy remains pending due no disk space.

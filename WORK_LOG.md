@@ -208,3 +208,11 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - Token and menu copies match their source files by SHA-256. Local HTTP returned 200 for app.css, tokens.css, prototype menu JSON, and logo. `git diff --check` passed after trimming generated trailing blanks.
 - No Vercel redeploy has occurred: this session has no project deployment actions; CLI install failed due `ENOSPC` and both C:/D: report effectively no free space.
 - Next: push these changes to the GitHub repository linked to the Vercel project, then verify the generated deployment URL and CSS/data assets.
+
+
+## Vercel client preview deployed and checked (2026-12-12)
+
+- Pushed `fbb2a62` (`Fix self-contained Vercel preview assets`) to `4you/main`, GitHub repo `Bavleyhesham8/4you-cafe-restaurant`.
+- Verified the Vercel preview returned HTTP 200 for `/`, `/assets/css/app.css`, `/assets/css/tokens.css`, `/content/menu.json`, and `/reserve.html`.
+- The CSS now imports the bundled tokens locally; the menu JSON and admin logo are included under the `prototype` root.
+- Exact preview URL: `https://4you-cafe-restaurant-three.vercel.app/`. No actual browser visual capture was possible after deployment because local disk space is exhausted; HTTP/assets are confirmed.

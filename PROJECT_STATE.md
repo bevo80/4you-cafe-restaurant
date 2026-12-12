@@ -223,3 +223,11 @@ DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic
 - Copies match the source token/menu files by SHA-256; local HTTP checks for CSS, tokens, menu JSON, and logo returned 200. The required project Root Directory remains `prototype`, Framework `Other`, blank build command, Output Directory `.`.
 - Changes are local only; no remote Vercel redeploy yet. Vercel API actions are unavailable in this session and CLI install is blocked by no free disk space.
 - Exact next action: push the self-contained preview fix to the GitHub repo connected to Vercel, then verify the redeployment and client URL.
+
+
+## Client preview deployed (2026-12-12)
+
+- Commit `fbb2a62` was pushed to `4you/main` (`Bavleyhesham8/4you-cafe-restaurant`).
+- Vercel preview `https://4you-cafe-restaurant-three.vercel.app/` returns HTTP 200. CSS, local token CSS, menu JSON, and reservation page routes each return HTTP 200.
+- Direct browser visual capture was not performed after deployment because the local machine has no available disk space. Owner should hard-refresh the preview and review it; report any remaining styling issue.
+- The deployment is for client review only. Prototype booking/admin data remains browser-only and is not suitable for real customer operations.
