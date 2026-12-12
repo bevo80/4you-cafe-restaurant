@@ -56,3 +56,21 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Not done:** No application code, no prototype, no deployment, no real customer data. No reference asset or layout was reused.
 - **Next action:** request the minimum prototype inputs (menu source, currency, default language, opening hours/slots, photography rights), then build the local prototype and review the token baseline visually.
 
+## 2026-12-12 — Local “Gold Hour” prototype built and visually QA'd
+
+- **Phase:** Local prototype complete / owner visual review pending / production not started.
+- **Owner inputs recorded:** EGP confirmed for menu prices and deposit; Arabic is the default language; the current site `https://4you-cafe-restaurant.vercel.app/` is the menu source; licensed stock photography approved for the prototype.
+- **Menu extraction:** Public settings/menu API recon found 20 active categories and 183 items, all with English and Arabic names and EGP prices from 14.99 to 339.99. The source has no item descriptions, so none were invented. Normalized fixture: `content/menu.json`.
+- **Prototype:** Static local build at `prototype/`:
+  - `index.html` — hero, six real signature dishes, brand story, reservation band, visit block.
+  - `menu.html` — 20 real categories, 183 items, search, sticky category rail, scroll spy.
+  - `reserve.html` — date, time, party size, name, notes, optional payer phone/transfer proof, deposit panel, pending result with a three-step timeline.
+  - `assets/css/app.css`, `assets/js/site.js`, `README.md`, `CREDITS.md`.
+- **Data/policy honesty:** Deposit amount remains “set by the team” because it is unknown. Time slots 12:00–23:00 are labeled placeholders. Receiving number `01039052308` is prototype-only and not approved for publication. No network submission or persistence occurs.
+- **Visual QA:** Browser passes at 1440×900, 390×844, and 320 px in Arabic and English. No horizontal overflow, no console errors, Google Fonts CSS returned HTTP 200, and `node --check prototype/assets/js/site.js` passes. Evidence: `research/prototype-review/` (desktop/mobile screenshots) and local `tmp/proto/` captures.
+- **QA fixes:** Rebuilt the menu chip rail to wrap into two rows at ≥1200 px and scroll horizontally below; measured `--toolbar-h` to keep sticky offsets correct; fixed the “all categories” scroll-spy state at page top; corrected chip jump offsets under the sticky toolbar; rebuilt the reservation result panel with a desktop horizontal and mobile vertical timeline; added date-min, Arabic plural item counts, result focus management, mobile nav shadow, and RTL right-alignment for the native date field.
+- **Measured geometry:** Desktop header 85 px, result panel top 108 px, width 928 px; mobile header 73 px, result panel top 96 px; no horizontal overflow (`docW` 1440/390). Menu toolbar height 173 px desktop.
+- **Licensing/verification limits:** The Unsplash license page returned HTTP 401 to automated access, so licensing must be re-verified manually. Fonts load from Google Fonts; licenses, Arabic subsets, and self-hosting remain open. Neither limitation blocks local visual review.
+- **Not done:** Backend, database, admin authentication/dashboard, real availability/capacity, server-side validation, notifications, deposit-proof storage, production fonts, final photography, deployment. No real guest data handled.
+- **Next action:** Owner reviews the local prototype visually; then collect deposit amount, opening hours/bookable slots, cancellation/refund policy, admin roles/auth, contact-number publication approval, numeral style, and final photography before production planning.
+

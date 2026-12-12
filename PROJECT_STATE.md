@@ -2,10 +2,10 @@
 
 > Update this file at the beginning/end of each work session and after every major phase change. See `10_CONTEXT_CONTINUITY_AND_HANDOFF.md`.
 
-**Last updated:** 2026-12-11  
-**Project phase:** “Gold Hour” direction approved / token baseline ready / local prototype awaiting content inputs  
+**Last updated:** 2026-12-12  
+**Project phase:** “Gold Hour” local prototype built / visual QA complete / owner review and remaining policy inputs pending  
 **Production implementation:** Not started. Local prototype allowed; deployment, domain, and paid services are not approved.  
-**Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (run `git log -1` for latest)
+**Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (run `git log -1` for latest). Pushes use remote `4you`; the legacy `origin` is broken.
 
 ## Current status
 
@@ -25,10 +25,15 @@
 - [x] Original design direction proposed with two alternates.
 - [x] Owner approved “Gold Hour”.
 - [x] Semantic token baseline with measured contrast written to `docs/design-system/tokens/`.
-- [ ] Owner visual sign-off on the token baseline inside the prototype.
+- [x] Currency confirmed as EGP; Arabic confirmed as the default language.
+- [x] Current site designated as the menu source; 20 categories / 183 items captured, with no descriptions invented.
+- [x] Licensed stock photography selected for the prototype; provenance recorded in `prototype/CREDITS.md`.
+- [x] Local static prototype built for home, menu, and reservation request.
+- [x] Visual QA at 1440×900, 390×844, and 320 px in Arabic and English; no horizontal overflow and no console errors.
+- [ ] Owner visual sign-off on the prototype.
+- [ ] Deposit amount, opening hours/time slots, cancellation policy, admin roles/auth, contact-number publication approval, numeral style, and final photography still required.
+- [ ] Production stack decision and implementation.
 - [ ] Replace the legacy broken `origin` remote with the verified repository (owner approval required).
-- [ ] Collect menu data, currency, default language, opening hours, availability rules, and photography source.
-- [ ] Build the local prototype once the minimum content inputs exist.
 
 ## Confirmed owner information
 
@@ -36,18 +41,21 @@
 - Address supplied: `4st Shebin, Salah El Din Square, Heliopolis`.
 - Brand direction: premium/luxury, modern, creative.
 - Approved design direction: “Gold Hour” (warm ivory canvas, espresso text, burnished gold, editorial serif + modern bilingual sans).
-- Languages: Arabic and English with a switch.
+- Languages: Arabic and English with a switch; Arabic is the default.
+- Currency: EGP for menu prices and the reservation deposit.
 - Branch count: one for now.
 - Guest experience: browse menu and request a table reservation.
 - Reservation fields confirmed: guest name, party size, date, arrival time.
 - Guest contact phone: no separate field by default.
 - Reservation form: admin can edit the fields.
-- Deposit: one flat amount per reservation, set by admin.
+- Deposit: one flat amount per reservation, set by admin; amount still unknown.
 - Deposit evidence: independent admin toggles for payer phone and transfer screenshot.
 - Deposit channels supplied: InstaPay and Vodafone Cash.
-- Deposit receiving number supplied: `01039052308`.
+- Deposit receiving number supplied: `01039052308`; not approved for public deployment.
 - Deposit timing: guest transfers before confirmation.
 - Reservation confirmation: manual admin verification.
+- Menu source: `https://4you-cafe-restaurant.vercel.app/` (captured 2026-12-11; owner re-verification pending).
+- Prototype photography: licensed stock (Unsplash placeholders).
 
 ## Environment and tooling
 
@@ -62,7 +70,18 @@
 - Token source of truth: `docs/design-system/tokens/tokens.css`.
 - Token roles, type scale, and measured contrast pairs: `docs/design-system/tokens/README.md`.
 - Key rules: semantic tokens only; `--color-accent-text` for small gold text; `--color-border-strong` for controls; logical CSS properties; no Latin tracking on Arabic.
-- Not yet verified: font licenses/subsets, Arabic rendering, numeral style, focus rings on photography.
+- Prototype implementation: `prototype/assets/css/app.css` consumes the token file directly.
+- Not yet verified: font licenses/subsets, self-hosted Arabic delivery, numeral style, licensing of final photography.
+
+## Local prototype
+
+- Run from the repository root: `python -m http.server 4173`, then open `http://localhost:4173/prototype/`.
+- Pages: `prototype/index.html`, `prototype/menu.html`, `prototype/reserve.html`.
+- Data: `content/menu.json` — 20 categories, 183 items, real Arabic/English names and EGP prices; descriptions are empty in the source.
+- Instructions, data status, and pre-launch checklist: `prototype/README.md`.
+- Image/font/menu provenance and licensing limits: `prototype/CREDITS.md`.
+- Visual evidence: `research/prototype-review/` plus local `tmp/proto/` captures (not part of production).
+- The reservation flow is a client-side simulation only: no network submission, storage, notifications, or real guest data.
 
 ## Reference research
 
@@ -70,41 +89,40 @@
 - Synthesis and approved direction: `research/REFERENCE_SYNTHESIS.md`.
 - Individual reports: `research/references/REF-01` through `REF-07`.
 - ThemeForest preview URLs were blocked by a Cloudflare verification page; public vendor demos were used instead. No bypass was attempted.
-- Evidence lives under `tmp/ref/` and is not committed. Reports contain the observed conclusions and local paths.
+- Reference evidence lives under `tmp/ref/` and is not committed. Reports contain the observed conclusions and local paths.
 
 ## Open owner questions (do not ask confirmed questions again)
 
-- Confirm the default language (proposed Arabic) and numeral style for prices.
-- Confirm currency for deposit and menu prices.
-- Which reservation form fields must be admin-editable, and which are always required?
-- Booking capacity/time-slot rules, opening hours, duration, lead time, cancellation/refund policy.
-- Confirm business contact digit string `0120445558401002041538` and the public/business number split.
-- Menu source, categories, item names, descriptions, prices, images, variants, add-ons, sold-out rules.
-- Photography source: owner photos, licensed stock, or a planned shoot.
-- Number of admins and role differences.
+- Deposit amount per reservation (currency is confirmed as EGP).
+- Opening hours, weekly closure, bookable time slots/capacity, booking duration, lead time, cancellation/refund policy.
+- Numeral style for prices (Western Arabic digits proposed) and Arabic typography details.
+- Number of admins, role differences, authentication expectations, and which settings each role may edit.
 - Notifications to manager and guest (WhatsApp, SMS, email, or on-screen only).
+- Confirm the business contact digit string `0120445558401002041538`, its split, and whether the numbers plus receiving number `01039052308` may be published.
+- Final photography source and rights; replacement of prototype stock images.
 - Exact address spelling, map pin, social links, domain, and launch budget.
-- Approval to replace `origin`; confirmation of GitHub owner account `Bavleyhesham8`.
+- Approval to replace the broken `origin` remote.
+- Production stack and architecture approval.
 
 ## Current next actions
 
-1. Collect the minimum prototype inputs: menu source/export, currency, default language, opening hours and time slots, photography rights.
-2. Build the local prototype (no deployment) and review the token baseline visually with the owner.
-3. Record any token or type adjustments from that review, then freeze the token set.
+1. Owner reviews the local prototype visually and signs off or requests changes.
+2. Collect the remaining business inputs: deposit amount, hours/slots/capacity, cancellation policy, admin roles/auth, contact publication, numeral style, final photography.
+3. Agree the production stack and admin scope, then plan the backend, validation, storage, and notification work.
 4. Obtain approval to point `origin` at the verified private repository.
 5. Keep decisions and evidence in the repository, not chat.
 
 ## Handoff snapshot
 
 ```text
-CURRENT PHASE: "Gold Hour" approved / token baseline ready / local prototype awaiting content inputs
-LAST COMPLETED CHECKPOINT: Owner approved "Gold Hour"; semantic tokens and measured contrast documented in docs/design-system/tokens/.
+CURRENT PHASE: "Gold Hour" local prototype built / visual QA complete / owner review pending
+LAST COMPLETED CHECKPOINT: Home, menu, and reservation prototype built and QA'd at 1440/390/320 in Arabic and English; docs updated with EGP, Arabic default, menu source, and stock-photo decisions.
 CURRENT BRANCH / COMMIT: main @ latest commit (run `git log -1`)
-WORKING TREE: Check `git status`; the token/approval commit should be the latest change.
-ACTIVE FEATURE: Token baseline and prototype preparation. No app code exists yet.
-FILES TO READ NEXT: AGENTS.md, PROJECT_STATE.md, OWNER_DECISIONS.md, research/REFERENCE_SYNTHESIS.md, docs/design-system/tokens/README.md, 09_DESIGN_SYSTEM_PRINCIPLES.md.
-BLOCKERS: Menu/currency/default-language/hours/photography inputs; approval to replace broken `origin`.
-OWNER INPUT NEEDED: Default language, currency, menu source, opening hours and time slots, photography rights.
-EXACT NEXT ACTION: Request the minimum prototype inputs, then build the local prototype and review the tokens visually.
-DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages, single branch, menu + reservation scope, flat admin-set deposit, independent evidence toggles, receiving number, manual confirmation, date + time, no separate guest phone, admin-editable form, transfer before confirmation, completed tooling/reference research, and the token baseline.
+WORKING TREE: Check `git status`; the prototype commit should be the latest change.
+ACTIVE FEATURE: Local visual prototype. No production app code exists yet.
+FILES TO READ NEXT: AGENTS.md, PROJECT_STATE.md, OWNER_DECISIONS.md, prototype/README.md, prototype/CREDITS.md, research/REFERENCE_SYNTHESIS.md, docs/design-system/tokens/README.md.
+BLOCKERS: Deposit amount, opening hours/slots/capacity, cancellation policy, admin roles/auth, contact publication approval, numeral style, final photography, production stack approval, `origin` approval.
+OWNER INPUT NEEDED: Visual sign-off and the remaining policy/content items above.
+EXACT NEXT ACTION: Present the local prototype for owner review, then record any visual changes and collect the remaining inputs before production planning.
+DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic default, EGP, single branch, menu + reservation scope, flat admin-set deposit, independent evidence toggles, receiving number, manual confirmation, date + time, no separate guest phone, admin-editable form, transfer before confirmation, menu source, stock-photo prototype decision, completed tooling/reference research, token baseline, and the built/QA'd local prototype.
 ```

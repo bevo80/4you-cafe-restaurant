@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حجز طاولة | 4YOU</title>
+    <meta name="description" content="أرسل طلب حجز طاولة في 4YOU Cafe & Restaurant — التأكيد يدوي بعد مراجعة التأمين." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <script defer src="assets/js/site.js"></script>
+  </head>
+  <body data-page="reserve">
+    <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+    <header class="site-header" data-theme="dark">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="4YOU Cafe &amp; Restaurant">
+          <img
+            src="../assets/4you-logo-original.png"
+            alt="4YOU Cafe &amp; Restaurant"
+            width="1391"
+            height="1131"
+          />
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.label">
+          <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+          <a href="menu.html" data-i18n="nav.menu">المنيو</a>
+          <a href="reserve.html" aria-current="page" data-i18n="nav.reserve">حجز طاولة</a>
+          <a class="btn btn--gold nav-cta" href="reserve.html" data-i18n="cta.book">احجز طاولة</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="lang-switch" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">
+            EN
+          </button>
+          <a class="btn btn--gold header-cta" href="reserve.html" data-i18n="cta.book">احجز طاولة</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="القائمة"
+            data-i18n-aria="nav.toggle"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">
+            <span class="star" aria-hidden="true"></span>
+            <span data-i18n="reserve.eyebrow">حجز الطاولات</span>
+          </p>
+          <h1 data-i18n="reserve.title">احجز طاولتك</h1>
+          <p data-i18n="reserve.lede">أرسل طلبك الآن؛ تُؤكد الحجوزات يدويًا بعد مراجعة التأمين.</p>
+        </div>
+      </section>
+
+      <div class="container reserve-layout">
+        <form id="reserve-form" class="reserve-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="res-date" data-i18n="reserve.date">التاريخ</label>
+              <input id="res-date" name="date" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="res-time" data-i18n="reserve.time">الوقت</label>
+              <select id="res-time" name="time" data-time-select required>
+                <option value="">اختر الوقت</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="res-party" data-i18n="reserve.guests">عدد الضيوف</label>
+              <select id="res-party" name="party" data-party-select required>
+                <option value="">اختر العدد</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="res-name" data-i18n="reserve.name">الاسم</label>
+              <input
+                id="res-name"
+                name="name"
+                type="text"
+                placeholder="الاسم بالكامل"
+                data-i18n-placeholder="reserve.namePh"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field field--full">
+              <label for="res-notes" data-i18n="reserve.notes">ملاحظات</label>
+              <textarea
+                id="res-notes"
+                name="notes"
+                placeholder="أي تفاصيل إضافية (اختياري)"
+                data-i18n-placeholder="reserve.notesPh"
+              ></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label for="res-phone">
+                <span data-i18n="reserve.payerPhone">رقم هاتف الدافع</span>
+                <span class="tag" data-i18n="reserve.adminTag">إعداد الإدارة</span>
+              </label>
+              <input
+                id="res-phone"
+                name="payer_phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="01xxxxxxxxx"
+                data-i18n-placeholder="reserve.payerPhonePh"
+                autocomplete="tel"
+                dir="ltr"
+              />
+              <span class="hint" data-i18n="reserve.payerPhoneHint">يظهر عند تفعيله من الإدارة</span>
+            </div>
+
+            <div class="field field--full file-field">
+              <label for="res-proof">
+                <span data-i18n="reserve.screenshot">إثبات التحويل</span>
+                <span class="tag" data-i18n="reserve.adminTag">إعداد الإدارة</span>
+              </label>
+              <label class="file-drop" for="res-proof">
+                <input id="res-proof" name="proof" type="file" accept="image/*" />
+                <span class="file-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                    <path d="M12 16V4m0 0L7 9m5-5 5 5"></path>
+                    <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+                  </svg>
+                </span>
+                <span data-i18n="reserve.chooseFile">اختر صورة التحويل</span>
+              </label>
+              <span class="file-name" data-i18n="reserve.noFile">لم يتم اختيار ملف</span>
+              <span class="hint" data-i18n="reserve.screenshotHint">صورة التحويل — تظهر عند تفعيلها</span>
+            </div>
+          </div>
+
+          <p class="form-note" data-i18n="reserve.formNote">
+            هذا نموذج تصميم أولي؛ لن تُرسل بياناتك إلى أي جهة.
+          </p>
+
+          <div class="form-actions">
+            <button class="btn btn--gold btn--block" type="submit" data-i18n="reserve.submit">
+              إرسال طلب الحجز
+            </button>
+          </div>
+        </form>
+
+        <aside class="deposit-card">
+          <h2 data-i18n="reserve.depositTitle">تأمين الحجز</h2>
+
+          <div class="deposit-amount">
+            <span data-i18n="reserve.amount">المبلغ</span>
+            <strong data-i18n="reserve.amountPending">يُحدد من الإدارة</strong>
+          </div>
+
+          <div class="method-list">
+            <span>InstaPay</span>
+            <span>Vodafone Cash</span>
+          </div>
+
+          <div class="receiving">
+            <span data-i18n="reserve.receiving">رقم الاستلام</span>
+            <strong>01039052308</strong>
+          </div>
+
+          <p data-i18n="reserve.depositNote">
+            حوّل قيمة التأمين على الرقم أعلاه، ثم أرفق صورة التحويل. يبقى الطلب معلقًا حتى تراجع الإدارة
+            الدفع.
+          </p>
+
+          <div class="summary">
+            <h3 class="summary-title" data-i18n="reserve.summary">ملخص الطلب</h3>
+            <p id="summary-empty" data-i18n="reserve.summaryEmpty">
+              اختر التاريخ والوقت وعدد الضيوف.
+            </p>
+            <div id="summary-rows" hidden>
+              <div><span data-i18n="reserve.date">التاريخ</span><strong id="summary-date">—</strong></div>
+              <div><span data-i18n="reserve.time">الوقت</span><strong id="summary-time">—</strong></div>
+              <div><span data-i18n="reserve.guests">عدد الضيوف</span><strong id="summary-party">—</strong></div>
+              <div><span data-i18n="reserve.name">الاسم</span><strong id="summary-name">—</strong></div>
+            </div>
+          </div>
+
+          <p class="small" data-i18n="home.reserve.note">طلب حجز فقط — لا يتم تأكيده تلقائيًا.</p>
+        </aside>
+      </div>
+
+      <div class="container result-wrap" id="reserve-result" hidden>
+        <div class="result-panel" tabindex="-1">
+          <h2 data-i18n="reserve.resultTitle">تم تسجيل الطلب (نموذج)</h2>
+          <p data-i18n="reserve.resultBody">
+            في النسخة النهائية سيصل طلبك إلى الإدارة بحالة «بانتظار مراجعة الدفع»، ثم يتم تأكيده يدويًا.
+          </p>
+
+          <div class="result-summary">
+            <div><span data-i18n="reserve.date">التاريخ</span><strong id="result-date">—</strong></div>
+            <div><span data-i18n="reserve.time">الوقت</span><strong id="result-time">—</strong></div>
+            <div><span data-i18n="reserve.guests">عدد الضيوف</span><strong id="result-party">—</strong></div>
+            <div><span data-i18n="reserve.name">الاسم</span><strong id="result-name">—</strong></div>
+          </div>
+
+          <div class="status-track">
+            <div class="status-step is-current">
+              <span class="status-dot" aria-hidden="true"><span class="star"></span></span>
+              <div>
+                <strong data-i18n="reserve.step1">تم الإرسال</strong>
+                <span data-i18n="reserve.step1Body">وصل طلبك إلى الإدارة.</span>
+              </div>
+            </div>
+            <div class="status-step">
+              <span class="status-dot" aria-hidden="true"><span class="star"></span></span>
+              <div>
+                <strong data-i18n="reserve.step2">مراجعة الدفع</strong>
+                <span data-i18n="reserve.step2Body">تتحقق الإدارة من التحويل.</span>
+              </div>
+            </div>
+            <div class="status-step">
+              <span class="status-dot" aria-hidden="true"><span class="star"></span></span>
+              <div>
+                <strong data-i18n="reserve.step3">تأكيد الحجز</strong>
+                <span data-i18n="reserve.step3Body">يتم تأكيد الطلب يدويًا.</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="result-note" data-i18n="reserve.resultNote">لم يتم إرسال أي بيانات في هذا النموذج.</p>
+
+          <div class="form-actions">
+            <button class="btn btn--outline" type="button" id="new-request" data-i18n="reserve.newRequest">
+              طلب آخر
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" data-theme="dark">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/4you-logo-original.png" alt="4YOU Cafe &amp; Restaurant" width="1391" height="1131" loading="lazy" />
+            <p data-i18n="footer.tagline">مقهى ومطعم في قلب مصر الجديدة.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="تنقل التذييل">
+            <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+            <a href="menu.html" data-i18n="nav.menu">المنيو</a>
+            <a href="reserve.html" data-i18n="nav.reserve">حجز طاولة</a>
+            <a href="CREDITS.md" data-i18n="footer.credits">مصادر الصور</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-i18n="footer.rights">© 4YOU Cafe &amp; Restaurant</p>
+          <p class="prototype-note">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="footer.prototype"
+              >نموذج تصميم أولي — بيانات المنيو من الموقع الحالي، والمواعيد للعرض فقط.</span
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

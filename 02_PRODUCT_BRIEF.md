@@ -88,7 +88,7 @@ Route names can change if the architecture review finds a better convention. Adm
 - Support menu item visibility/availability.
 - Allow owner-approved badges such as new / popular / recommended, if useful.
 - Do not invent real items, descriptions, photos, or prices.
-- Currency is not explicitly confirmed yet. EGP is likely but must be confirmed before release.
+- Currency is confirmed as Egyptian pound (EGP) by the owner (2026-12-12). Menu prices captured from the current site still need owner re-verification before release.
 
 ### Business information
 
@@ -103,15 +103,15 @@ The owner has confirmed the following reservation form behavior:
 - Guest name — collected.
 - Number of people — collected.
 - Arrival time — chosen by the guest.
-- Reservation date — **still needs explicit confirmation**; do not silently assume the owner approved a date picker, even though date is normally necessary for a real reservation.
+- Reservation date — collected; the owner confirmed date and guest-selected arrival time on 2026-12-11.
 - Deposit-sender phone number — an independently configurable admin option. When enabled, show the field and require it; when disabled, hide it for new requests.
 - Transfer screenshot upload — a second, independent admin option. When enabled, show the upload field and require a valid image; when disabled, hide it for new requests.
 
 The two evidence controls must be independent. The admin can enable either one, both, or turn both off. Changing a setting applies only to new requests; it must not erase or retroactively change evidence already submitted. The reservation record should snapshot which evidence fields were enabled when it was created.
 
-The payer phone is the number used by the person who sent the deposit. It must not be mislabeled as the guest's own contact number. A separate guest contact number remains an open decision; do not add a duplicate required field without owner approval.
+The payer phone is the number used by the person who sent the deposit. It must not be mislabeled as the guest's own contact number. A separate guest contact number is not collected by default (confirmed 2026-12-11); do not add one without owner approval.
 
-The owner has confirmed a flat, fixed deposit amount per reservation (not a per-person calculation). The manager sets and edits the amount in the admin panel. Currency has not yet been explicitly confirmed; do not hardcode or publish a currency label until confirmed.
+The owner has confirmed a flat, fixed deposit amount per reservation (not a per-person calculation). The manager sets and edits the amount in the admin panel. Currency is confirmed as EGP (2026-12-12); the amount itself is still unknown, so do not hardcode or publish a number.
 
 ### Deposit and transfer settings
 
@@ -120,7 +120,7 @@ The owner has confirmed a flat, fixed deposit amount per reservation (not a per-
 - Manager controls the fixed deposit amount.
 - Admin should be able to configure the evidence fields independently: collect payer phone (on/off) and require transfer screenshot (on/off).
 - Do not invent an amount or claim an automated payment confirmation.
-- Before request submission, show the current deposit amount, currency (once confirmed), enabled payment channels, and applicable instructions.
+- Before request submission, show the current deposit amount, currency (EGP), enabled payment channels, and applicable instructions.
 - The exact order of transfer versus form submission remains open.
 
 **Manual verification only in version one:**
@@ -201,17 +201,17 @@ Prefer CSS and native browser capabilities for simple effects. Add a motion depe
 
 ## 8. Content and assets required
 
-- Full menu source (spreadsheet, PDF, images, or editable document).
-- Arabic and English item/category names and descriptions.
-- Current prices, sizes, add-ons, and availability rules.
+- Menu source: current site data captured on 2026-12-11 (20 categories, 183 items); owner re-verification and item descriptions still required.
+- Arabic and English item/category names (captured from the current site) and descriptions (not supplied by the source).
+- Confirm current prices, sizes, add-ons, and availability rules.
 - Food and drink photos owned by the business or licensed for use.
 - Confirmed phone numbers and exact public address.
 - Opening hours and weekly closure details.
 - Social links and map pin.
-- Confirmed reservation-date requirement and allowed arrival-time rules.
+- Reservation date collected; allowed arrival-time/slot rules still required.
 - Party-size limits, opening hours, and booking cut-off.
-- Deposit amount and currency; transfer order; cancellation/refund policy.
-- Whether a separate guest contact number is needed. Payer phone and transfer screenshot are independently optional via admin-controlled toggles.
+- Deposit amount; transfer order; cancellation/refund policy (currency confirmed as EGP).
+- Separate guest contact number: not collected by default. Payer phone and transfer screenshot are independently optional via admin-controlled toggles.
 - Admin/staff accounts and role requirements.
 
 ## 9. Version-one success definition

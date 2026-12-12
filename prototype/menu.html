@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>قائمتنا | 4YOU</title>
+    <meta name="description" content="قائمة 4YOU Cafe & Restaurant — 183 صنفًا في 20 قسمًا، بالعربية والإنجليزية." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <script defer src="assets/js/site.js"></script>
+  </head>
+  <body data-page="menu">
+    <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+    <header class="site-header" data-theme="dark">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="4YOU Cafe &amp; Restaurant">
+          <img
+            src="../assets/4you-logo-original.png"
+            alt="4YOU Cafe &amp; Restaurant"
+            width="1391"
+            height="1131"
+          />
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.label">
+          <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+          <a href="menu.html" aria-current="page" data-i18n="nav.menu">المنيو</a>
+          <a href="reserve.html" data-i18n="nav.reserve">حجز طاولة</a>
+          <a class="btn btn--gold nav-cta" href="reserve.html" data-i18n="cta.book">احجز طاولة</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="lang-switch" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">
+            EN
+          </button>
+          <a class="btn btn--gold header-cta" href="reserve.html" data-i18n="cta.book">احجز طاولة</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="القائمة"
+            data-i18n-aria="nav.toggle"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">
+            <span class="star" aria-hidden="true"></span>
+            <span data-i18n="menu.eyebrow">القائمة</span>
+          </p>
+          <h1 data-i18n="menu.title">قائمتنا</h1>
+          <p data-i18n="menu.lede">
+            183 صنفًا في 20 قسمًا — من الشوربة إلى الشيشة. الأسعار بالجنيه المصري.
+          </p>
+        </div>
+      </section>
+
+      <div class="menu-toolbar">
+        <div class="container toolbar-inner">
+          <div class="menu-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="ابحث عن صنف…"
+              data-i18n-placeholder="menu.search"
+              data-i18n-aria="menu.search"
+              aria-label="ابحث عن صنف…"
+              autocomplete="off"
+            />
+          </div>
+
+          <p class="menu-count" id="menu-count" aria-live="polite">183 من 183</p>
+
+          <div class="category-rail" id="category-rail" role="group" aria-label="أقسام القائمة">
+            <button class="chip" type="button" data-target="all" aria-pressed="true" data-i18n="menu.all">
+              كل الأصناف
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container menu-body" id="menu-root">
+        <p class="menu-empty" data-i18n="menu.emptyBody">جرّب كلمة أخرى أو اختر قسمًا مختلفًا.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer" data-theme="dark">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/4you-logo-original.png" alt="4YOU Cafe &amp; Restaurant" width="1391" height="1131" loading="lazy" />
+            <p data-i18n="footer.tagline">مقهى ومطعم في قلب مصر الجديدة.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="تنقل التذييل">
+            <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+            <a href="menu.html" data-i18n="nav.menu">المنيو</a>
+            <a href="reserve.html" data-i18n="nav.reserve">حجز طاولة</a>
+            <a href="CREDITS.md" data-i18n="footer.credits">مصادر الصور</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-i18n="footer.rights">© 4YOU Cafe &amp; Restaurant</p>
+          <p class="prototype-note">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="footer.prototype"
+              >نموذج تصميم أولي — بيانات المنيو من الموقع الحالي، والمواعيد للعرض فقط.</span
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

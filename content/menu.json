@@ -1,0 +1,1064 @@
+{
+  "source": "https://4you-cafe-restaurant.vercel.app/",
+  "capturedAt": "2026-12-11",
+  "currency": "EGP",
+  "priceDisplay": "menu prices exactly as published on the source site",
+  "note": "Owner-designated menu source. Item descriptions are empty in the source database; none were invented. Prices must be re-verified by the owner before launch.",
+  "categories": [
+    {
+      "slug": "soup",
+      "nameAr": "الشوربة",
+      "nameEn": "Soup",
+      "items": [
+        {
+          "nameAr": "شوربة كريمة الدجاج",
+          "nameEn": "Cream of Chicken Soup",
+          "price": 85.99
+        },
+        {
+          "nameAr": "شوربة عدس",
+          "nameEn": "Lentil Soup",
+          "price": 59.99
+        },
+        {
+          "nameAr": "شوربة الطماطم",
+          "nameEn": "Tomato Soup",
+          "price": 59.99
+        }
+      ]
+    },
+    {
+      "slug": "salad",
+      "nameAr": "السلطات",
+      "nameEn": "Salads",
+      "items": [
+        {
+          "nameAr": "شيف سالاد",
+          "nameEn": "Chef Salad",
+          "price": 159.99
+        },
+        {
+          "nameAr": "تشيكن سيزر سالاد",
+          "nameEn": "Chicken Caesar Salad",
+          "price": 144.99
+        },
+        {
+          "nameAr": "جريك سالاد",
+          "nameEn": "Greek Salad",
+          "price": 99.99
+        },
+        {
+          "nameAr": "جرين سالاد",
+          "nameEn": "Green Salad",
+          "price": 79.99
+        },
+        {
+          "nameAr": "تونة سالاد",
+          "nameEn": "Tuna Salad",
+          "price": 159.99
+        }
+      ]
+    },
+    {
+      "slug": "appetizer",
+      "nameAr": "المقبلات",
+      "nameEn": "Appetizers",
+      "items": [
+        {
+          "nameAr": "بطاطس بالجبنة",
+          "nameEn": "Cheese Fries",
+          "price": 84.99
+        },
+        {
+          "nameAr": "تشيلي تشيز فرايز",
+          "nameEn": "Chili Cheese Fries",
+          "price": 99.99
+        },
+        {
+          "nameAr": "كريسبي",
+          "nameEn": "Crispy",
+          "price": 124.99
+        },
+        {
+          "nameAr": "أصابع الموزاريلا",
+          "nameEn": "Mozzarella Sticks",
+          "price": 94.99
+        },
+        {
+          "nameAr": "ناتشوز",
+          "nameEn": "Nachos",
+          "price": 119.99
+        }
+      ]
+    },
+    {
+      "slug": "sandwich",
+      "nameAr": "السندوتشات",
+      "nameEn": "Sandwiches",
+      "items": [
+        {
+          "nameAr": "أمريكان هوت دوج",
+          "nameEn": "American Hot Dog",
+          "price": 119.99
+        },
+        {
+          "nameAr": "بيف إيمينسيه",
+          "nameEn": "Beef Émincé",
+          "price": 174.99
+        },
+        {
+          "nameAr": "كساديا فراخ",
+          "nameEn": "Chicken Quesadilla",
+          "price": 159.99
+        },
+        {
+          "nameAr": "كرانشي",
+          "nameEn": "Crunchy Chicken",
+          "price": 144.99
+        },
+        {
+          "nameAr": "صدور فراخ مشوية",
+          "nameEn": "Grilled Chicken Breasts",
+          "price": 134.99
+        },
+        {
+          "nameAr": "مكسيكان هوت دوج",
+          "nameEn": "Mexican Hot Dog",
+          "price": 119.99
+        },
+        {
+          "nameAr": "جمبري بانية",
+          "nameEn": "Shrimp Pan",
+          "price": 194.99
+        }
+      ]
+    },
+    {
+      "slug": "burger",
+      "nameAr": "البرجر",
+      "nameEn": "Burger",
+      "items": [
+        {
+          "nameAr": "برجر بيكون",
+          "nameEn": "Bacon Burger",
+          "price": 184.99
+        },
+        {
+          "nameAr": "تشيكن برجر",
+          "nameEn": "Chicken Burger",
+          "price": 209.99
+        },
+        {
+          "nameAr": "كلاسيك برجر",
+          "nameEn": "Classic Burger",
+          "price": 139.99
+        },
+        {
+          "nameAr": "برجر مشروم",
+          "nameEn": "Mushroom Burger",
+          "price": 164.99
+        }
+      ]
+    },
+    {
+      "slug": "pasta",
+      "nameAr": "المكرونة",
+      "nameEn": "Pasta",
+      "items": [
+        {
+          "nameAr": "بنا الفريدو",
+          "nameEn": "Bana Alfredo",
+          "price": 159.99
+        },
+        {
+          "nameAr": "بنا اربياتا",
+          "nameEn": "Bana Arbiata",
+          "price": 89.99
+        },
+        {
+          "nameAr": "كريسبي الفريدو",
+          "nameEn": "Crispy Alfredo",
+          "price": 169.99
+        },
+        {
+          "nameAr": "نجريسكو",
+          "nameEn": "Negresco",
+          "price": 179.99
+        },
+        {
+          "nameAr": "باستا شيل",
+          "nameEn": "Pasta Shell",
+          "price": 209.99
+        },
+        {
+          "nameAr": "اسباجيتي بولونيز",
+          "nameEn": "Spaghetti Bolognese",
+          "price": 139.99
+        }
+      ]
+    },
+    {
+      "slug": "pizza",
+      "nameAr": "البيتزا",
+      "nameEn": "Pizza",
+      "items": [
+        {
+          "nameAr": "بيتزا تشيكن باربيكيو",
+          "nameEn": "BBQ Chicken Pizza",
+          "price": 174.99
+        },
+        {
+          "nameAr": "بيتزا فور تشيز",
+          "nameEn": "Four Cheese Pizza",
+          "price": 199.99
+        },
+        {
+          "nameAr": "بيتزا مارغريتا",
+          "nameEn": "Margherita Pizza",
+          "price": 129.99
+        },
+        {
+          "nameAr": "بيتزا سلامي",
+          "nameEn": "Salami Pizza",
+          "price": 174.99
+        },
+        {
+          "nameAr": "بيتزا خضروات",
+          "nameEn": "Vegetable Pizza",
+          "price": 144.99
+        }
+      ]
+    },
+    {
+      "slug": "meat",
+      "nameAr": "أطباق اللحوم",
+      "nameEn": "Meat Dishes",
+      "items": [
+        {
+          "nameAr": "اسكالوب بانية",
+          "nameEn": "Beef Escalope",
+          "price": 329.99
+        },
+        {
+          "nameAr": "فاهيتا لحم",
+          "nameEn": "Beef Fajitas",
+          "price": 329.99
+        },
+        {
+          "nameAr": "فيليه بوافر",
+          "nameEn": "Fillet Boivre",
+          "price": 339.99
+        },
+        {
+          "nameAr": "فيليه مشروم",
+          "nameEn": "Mushroom Fillet",
+          "price": 339.99
+        },
+        {
+          "nameAr": "بيكاتا مشروم",
+          "nameEn": "Mushroom Picata",
+          "price": 329.99
+        }
+      ]
+    },
+    {
+      "slug": "chicken",
+      "nameAr": "أطباق الدجاج",
+      "nameEn": "Chicken Dishes",
+      "items": [
+        {
+          "nameAr": "فراخ مسحب",
+          "nameEn": "Boneless Chicken",
+          "price": 264.99
+        },
+        {
+          "nameAr": "تشيكن ليمون",
+          "nameEn": "Chicken Beef Bacon",
+          "price": 254.99
+        },
+        {
+          "nameAr": "فاهيتا فراخ",
+          "nameEn": "Chicken Fajitas",
+          "price": 299.99
+        },
+        {
+          "nameAr": "تشيكن مادنس",
+          "nameEn": "Chicken Madness",
+          "price": 265.99
+        },
+        {
+          "nameAr": "كوردن بلو",
+          "nameEn": "Cordon Bleu",
+          "price": 274.99
+        },
+        {
+          "nameAr": "دجاج كانتري",
+          "nameEn": "Country Chicken",
+          "price": 249.99
+        },
+        {
+          "nameAr": "دجاج مشوي",
+          "nameEn": "Grilled Chicken",
+          "price": 239.99
+        }
+      ]
+    },
+    {
+      "slug": "tea",
+      "nameAr": "الشاي والأعشاب",
+      "nameEn": "Tea & Herbs",
+      "items": [
+        {
+          "nameAr": "ينسون",
+          "nameEn": "Anis",
+          "price": 29.99
+        },
+        {
+          "nameAr": "قرفة",
+          "nameEn": "Cinnamon",
+          "price": 29.99
+        },
+        {
+          "nameAr": "قرفة بحليب",
+          "nameEn": "Cinnamon with Milk",
+          "price": 59.99
+        },
+        {
+          "nameAr": "شاي نكهات",
+          "nameEn": "Flavour Tea",
+          "price": 34.99
+        },
+        {
+          "nameAr": "زنجبيل",
+          "nameEn": "Ginger",
+          "price": 39.99
+        },
+        {
+          "nameAr": "شاي أخضر",
+          "nameEn": "Green Tea",
+          "price": 29.99
+        },
+        {
+          "nameAr": "كوكتيل أعشاب",
+          "nameEn": "Herbal Cocktail",
+          "price": 60
+        },
+        {
+          "nameAr": "كركديه",
+          "nameEn": "Hibiscus",
+          "price": 29.99
+        },
+        {
+          "nameAr": "هوت شوكليت",
+          "nameEn": "Hot Chocolate",
+          "price": 74.99
+        },
+        {
+          "nameAr": "هوت سيدر",
+          "nameEn": "Hot Cider",
+          "price": 69.99
+        },
+        {
+          "nameAr": "هوت نوتيلا",
+          "nameEn": "Hot Nutella",
+          "price": 79.99
+        },
+        {
+          "nameAr": "هوت أوريو",
+          "nameEn": "Hot Oreo",
+          "price": 84.99
+        },
+        {
+          "nameAr": "حمص الشام",
+          "nameEn": "Hummus Al-Sham",
+          "price": 65
+        },
+        {
+          "nameAr": "نعناع",
+          "nameEn": "Mint",
+          "price": 29.99
+        },
+        {
+          "nameAr": "شاي أحمر",
+          "nameEn": "Red Tea",
+          "price": 27.99
+        },
+        {
+          "nameAr": "سحلب سادة",
+          "nameEn": "Sahlab",
+          "price": 69.99
+        },
+        {
+          "nameAr": "سحلب فواكه",
+          "nameEn": "Sahlab Fruit",
+          "price": 84.99
+        },
+        {
+          "nameAr": "سحلب لوتس",
+          "nameEn": "Sahlab Lotus",
+          "price": 74.99
+        },
+        {
+          "nameAr": "سحلب نوتيلا",
+          "nameEn": "Sahlab Nutella",
+          "price": 74.99
+        },
+        {
+          "nameAr": "سحلب مكسرات",
+          "nameEn": "Sahlab Nuts",
+          "price": 79.99
+        },
+        {
+          "nameAr": "براد شاي",
+          "nameEn": "Teapot",
+          "price": 49.99
+        }
+      ]
+    },
+    {
+      "slug": "coffee",
+      "nameAr": "القهوة والإسبريسو",
+      "nameEn": "Coffee & Espresso",
+      "items": [
+        {
+          "nameAr": "أمريكان كوفي",
+          "nameEn": "American Coffee",
+          "price": 70
+        },
+        {
+          "nameAr": "كابتشينو",
+          "nameEn": "Cappuccino",
+          "price": 74.99
+        },
+        {
+          "nameAr": "كوفي نوتيلا",
+          "nameEn": "Coffee Nutella",
+          "price": 74.99
+        },
+        {
+          "nameAr": "إسبريسو",
+          "nameEn": "Espresso",
+          "price": 44.99
+        },
+        {
+          "nameAr": "إسبريسو دبل",
+          "nameEn": "Espresso Double",
+          "price": 54.99
+        },
+        {
+          "nameAr": "فلات وايت",
+          "nameEn": "Flat White",
+          "price": 74.99
+        },
+        {
+          "nameAr": "قهوة فرنساوي",
+          "nameEn": "French Coffee",
+          "price": 54.99
+        },
+        {
+          "nameAr": "قهوة بندق",
+          "nameEn": "Hazelnut Coffee",
+          "price": 60
+        },
+        {
+          "nameAr": "لاتيه",
+          "nameEn": "Latte",
+          "price": 74.99
+        },
+        {
+          "nameAr": "ميكاتو",
+          "nameEn": "Macchiato",
+          "price": 44.99
+        },
+        {
+          "nameAr": "ميكاتو كراميل",
+          "nameEn": "Macchiato Caramel",
+          "price": 69.99
+        },
+        {
+          "nameAr": "موكا",
+          "nameEn": "Mocha",
+          "price": 79.99
+        },
+        {
+          "nameAr": "نسكافيه",
+          "nameEn": "Nescafe",
+          "price": 64.99
+        },
+        {
+          "nameAr": "سبانش لاتيه",
+          "nameEn": "Spanish Latte",
+          "price": 74.99
+        },
+        {
+          "nameAr": "قهوة تركي",
+          "nameEn": "Turkish Coffee",
+          "price": 39.99
+        },
+        {
+          "nameAr": "قهوة تركي دبل",
+          "nameEn": "Turkish Coffee Double",
+          "price": 49.99
+        }
+      ]
+    },
+    {
+      "slug": "juice",
+      "nameAr": "العصائر الطازجة",
+      "nameEn": "Fresh Juice",
+      "items": [
+        {
+          "nameAr": "أفوكادو فواكه",
+          "nameEn": "Avocado Fruits",
+          "price": 139.99
+        },
+        {
+          "nameAr": "أفوكادو مكسرات",
+          "nameEn": "Avocado Nuts",
+          "price": 139.99
+        },
+        {
+          "nameAr": "أفوكادو عسل",
+          "nameEn": "Avocado with Honey",
+          "price": 109.99
+        },
+        {
+          "nameAr": "موز باللبن",
+          "nameEn": "Banana with Milk",
+          "price": 74.99
+        },
+        {
+          "nameAr": "بلح باللبن",
+          "nameEn": "Dates with Milk",
+          "price": 84.99
+        },
+        {
+          "nameAr": "جوافة",
+          "nameEn": "Guava",
+          "price": 64.99
+        },
+        {
+          "nameAr": "جوافة نعناع",
+          "nameEn": "Guava Mint",
+          "price": 69.99
+        },
+        {
+          "nameAr": "كيوي",
+          "nameEn": "Kiwi",
+          "price": 79.99
+        },
+        {
+          "nameAr": "ليمون",
+          "nameEn": "Lemon",
+          "price": 59.99
+        },
+        {
+          "nameAr": "ليمون نعناع",
+          "nameEn": "Lemon Mint",
+          "price": 64.99
+        },
+        {
+          "nameAr": "مانجو",
+          "nameEn": "Mango",
+          "price": 74.99
+        },
+        {
+          "nameAr": "برتقال",
+          "nameEn": "Orange",
+          "price": 74.99
+        },
+        {
+          "nameAr": "فراولة",
+          "nameEn": "Strawberry",
+          "price": 64.99
+        },
+        {
+          "nameAr": "بطيخ",
+          "nameEn": "Watermelon",
+          "price": 74.99
+        }
+      ]
+    },
+    {
+      "slug": "cocktail",
+      "nameAr": "الكوكتيل",
+      "nameEn": "Cocktails",
+      "items": [
+        {
+          "nameAr": "بانانا كراميل",
+          "nameEn": "Banana Caramel",
+          "price": 94.99
+        },
+        {
+          "nameAr": "بانانا مانجو",
+          "nameEn": "Banana Mango",
+          "price": 84.99
+        },
+        {
+          "nameAr": "بيتش أبل",
+          "nameEn": "Beach Apple",
+          "price": 94.99
+        },
+        {
+          "nameAr": "دابومبا",
+          "nameEn": "Dabumba",
+          "price": 99.99
+        },
+        {
+          "nameAr": "فلوريدا",
+          "nameEn": "Florida",
+          "price": 89.99
+        },
+        {
+          "nameAr": "فور يو كوكتيل",
+          "nameEn": "For You Cocktail",
+          "price": 109.99
+        },
+        {
+          "nameAr": "هاواي",
+          "nameEn": "Hawaii",
+          "price": 99.99
+        },
+        {
+          "nameAr": "باور بوم",
+          "nameEn": "Power Boom",
+          "price": 140
+        }
+      ]
+    },
+    {
+      "slug": "smoothie",
+      "nameAr": "السموذي",
+      "nameEn": "Smoothies",
+      "items": [
+        {
+          "nameAr": "سموزي بلو بيري",
+          "nameEn": "Blueberry Smoothie",
+          "price": 84.99
+        },
+        {
+          "nameAr": "كيوي مانجو",
+          "nameEn": "Kiwi Mango",
+          "price": 89.99
+        },
+        {
+          "nameAr": "سموزي كيوي",
+          "nameEn": "Kiwi Smoothie",
+          "price": 109.99
+        },
+        {
+          "nameAr": "سموزي ليمون نعناع",
+          "nameEn": "Lemon Mint Smoothie",
+          "price": 79.99
+        },
+        {
+          "nameAr": "سموزي ليمون",
+          "nameEn": "Lemon Smoothie",
+          "price": 74.99
+        },
+        {
+          "nameAr": "سموزي مانجو",
+          "nameEn": "Mango Smoothie",
+          "price": 89.99
+        },
+        {
+          "nameAr": "سموزي ميكس بيري",
+          "nameEn": "Mix Berry Smoothie",
+          "price": 84.99
+        },
+        {
+          "nameAr": "سموزي خوخ",
+          "nameEn": "Peach Smoothie",
+          "price": 94.99
+        },
+        {
+          "nameAr": "بينا كولادا",
+          "nameEn": "Pina Colada",
+          "price": 89.99
+        },
+        {
+          "nameAr": "كيوي أناناس",
+          "nameEn": "Pineapple Kiwi",
+          "price": 89.99
+        },
+        {
+          "nameAr": "سموزي فراولة",
+          "nameEn": "Strawberry Smoothie",
+          "price": 74.99
+        },
+        {
+          "nameAr": "تروبيكال فروت",
+          "nameEn": "Tropical Fruit",
+          "price": 89.99
+        },
+        {
+          "nameAr": "سموزي بطيخ",
+          "nameEn": "Watermelon Smoothie",
+          "price": 94.99
+        }
+      ]
+    },
+    {
+      "slug": "frappe",
+      "nameAr": "الفرابيه والآيس كوفي",
+      "nameEn": "Frappe & Iced Coffee",
+      "items": [
+        {
+          "nameAr": "كراميل فرابيه",
+          "nameEn": "Caramel Frappe",
+          "price": 84.99
+        },
+        {
+          "nameAr": "شوكليت فرابيه",
+          "nameEn": "Chocolate Frappe",
+          "price": 84.99
+        },
+        {
+          "nameAr": "آيس كابتشينو",
+          "nameEn": "Ice Cappuccino",
+          "price": 94.99
+        },
+        {
+          "nameAr": "آيس كوفي",
+          "nameEn": "Ice Coffee",
+          "price": 84.99
+        },
+        {
+          "nameAr": "آيس موكا",
+          "nameEn": "Ice Mocha",
+          "price": 94.99
+        },
+        {
+          "nameAr": "لاتيه فرابيه",
+          "nameEn": "Latte Frappe",
+          "price": 79.99
+        },
+        {
+          "nameAr": "موكا فرابيه",
+          "nameEn": "Mocha Frappe",
+          "price": 84.99
+        },
+        {
+          "nameAr": "توفي فرابيه",
+          "nameEn": "Toffee Frappe",
+          "price": 84.99
+        },
+        {
+          "nameAr": "فانيلا فرابيه",
+          "nameEn": "Vanilla Frappe",
+          "price": 84.99
+        }
+      ]
+    },
+    {
+      "slug": "milkshake",
+      "nameAr": "الميلك شيك",
+      "nameEn": "Milkshakes",
+      "items": [
+        {
+          "nameAr": "ميلك شيك توت",
+          "nameEn": "Milkshake Blueberry",
+          "price": 99.99
+        },
+        {
+          "nameAr": "ميلك شيك براونيز",
+          "nameEn": "Milkshake Brownies",
+          "price": 114.99
+        },
+        {
+          "nameAr": "ميلك شيك كراميل",
+          "nameEn": "Milkshake Caramel",
+          "price": 94.99
+        },
+        {
+          "nameAr": "ميلك شيك تشيز كيك",
+          "nameEn": "Milkshake Cheesecake",
+          "price": 114.99
+        },
+        {
+          "nameAr": "ميلك شيك شوكليت",
+          "nameEn": "Milkshake Chocolate",
+          "price": 95
+        },
+        {
+          "nameAr": "ميلك شيك كيت كات",
+          "nameEn": "Milkshake Kit Kat",
+          "price": 114.99
+        },
+        {
+          "nameAr": "ميلك شيك لوتس",
+          "nameEn": "Milkshake Lotus",
+          "price": 104.99
+        },
+        {
+          "nameAr": "ميلك شيك مانجو",
+          "nameEn": "Milkshake Mango",
+          "price": 95
+        },
+        {
+          "nameAr": "ميلك شيك أوريو",
+          "nameEn": "Milkshake Oreo",
+          "price": 99.99
+        },
+        {
+          "nameAr": "ميلك شيك سنيكرز",
+          "nameEn": "Milkshake Snickers",
+          "price": 114.99
+        },
+        {
+          "nameAr": "ميلك شيك فراولة",
+          "nameEn": "Milkshake Strawberry",
+          "price": 95
+        },
+        {
+          "nameAr": "ميلك شيك فانيليا",
+          "nameEn": "Milkshake Vanilla",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "slug": "icecream",
+      "nameAr": "الآيس كريم",
+      "nameEn": "Ice Cream",
+      "items": [
+        {
+          "nameAr": "بنانا اسبليت",
+          "nameEn": "Banana Split",
+          "price": 110
+        },
+        {
+          "nameAr": "فروت سالاد",
+          "nameEn": "Fruit Salad",
+          "price": 110
+        },
+        {
+          "nameAr": "فروت سالاد آيس كريم",
+          "nameEn": "Fruit Salad Ice Cream",
+          "price": 95
+        },
+        {
+          "nameAr": "آيس كريم بولة واحدة",
+          "nameEn": "Ice Cream - 1 Scoop",
+          "price": 30
+        },
+        {
+          "nameAr": "آيس كريم بولتين",
+          "nameEn": "Ice Cream - 2 Scoops",
+          "price": 55
+        }
+      ]
+    },
+    {
+      "slug": "dessert",
+      "nameAr": "الحلويات",
+      "nameEn": "Desserts",
+      "items": [
+        {
+          "nameAr": "براونيز",
+          "nameEn": "Brownies",
+          "price": 89.99
+        },
+        {
+          "nameAr": "تشيز كيك",
+          "nameEn": "Cheesecake",
+          "price": 94.99
+        },
+        {
+          "nameAr": "شوكليت فادج",
+          "nameEn": "Chocolate Fudge",
+          "price": 94.99
+        },
+        {
+          "nameAr": "طاجن لوتس",
+          "nameEn": "Lotus Casserole",
+          "price": 114.99
+        },
+        {
+          "nameAr": "مولتن نوتيلا",
+          "nameEn": "Molten Nutella",
+          "price": 109.99
+        },
+        {
+          "nameAr": "طاجن نوتيلا",
+          "nameEn": "Nutella Casserole",
+          "price": 109.99
+        },
+        {
+          "nameAr": "أوريو مادنس",
+          "nameEn": "Oreo Madness",
+          "price": 99.99
+        },
+        {
+          "nameAr": "ريد فلفيت",
+          "nameEn": "Red Velvet",
+          "price": 94.99
+        },
+        {
+          "nameAr": "تيراميسو",
+          "nameEn": "Tiramisu",
+          "price": 94.99
+        },
+        {
+          "nameAr": "أم علي",
+          "nameEn": "Umm Ali",
+          "price": 84.99
+        },
+        {
+          "nameAr": "وافل",
+          "nameEn": "Waffle",
+          "price": 99.99
+        },
+        {
+          "nameAr": "وافل فواكة",
+          "nameEn": "Waffle Fruit",
+          "price": 109.99
+        }
+      ]
+    },
+    {
+      "slug": "drinks",
+      "nameAr": "المشروبات الغازية",
+      "nameEn": "Soft Drinks",
+      "items": [
+        {
+          "nameAr": "بلو بيتش",
+          "nameEn": "Blue Beach",
+          "price": 124.99
+        },
+        {
+          "nameAr": "شيري كولا",
+          "nameEn": "Cherry Cola",
+          "price": 69.99
+        },
+        {
+          "nameAr": "فيروز وبيريل",
+          "nameEn": "Fayrouz & Birell",
+          "price": 50.99
+        },
+        {
+          "nameAr": "هامر هيد",
+          "nameEn": "Hammerhead",
+          "price": 109.99
+        },
+        {
+          "nameAr": "ميرندا",
+          "nameEn": "Mirinda",
+          "price": 44.99
+        },
+        {
+          "nameAr": "موهيتو",
+          "nameEn": "Mojito",
+          "price": 74.99
+        },
+        {
+          "nameAr": "بيبسي",
+          "nameEn": "Pepsi",
+          "price": 44.99
+        },
+        {
+          "nameAr": "ريد بول",
+          "nameEn": "Red Bull",
+          "price": 94.99
+        },
+        {
+          "nameAr": "موهيتو ريد بول",
+          "nameEn": "Red Bull Mojito",
+          "price": 109.99
+        },
+        {
+          "nameAr": "كوكتيل ريدبول",
+          "nameEn": "Redbull Cocktail",
+          "price": 124.99
+        },
+        {
+          "nameAr": "شويبس خوخ",
+          "nameEn": "Schweppes Peach",
+          "price": 50.99
+        },
+        {
+          "nameAr": "شويبس أناناس",
+          "nameEn": "Schweppes Pineapple",
+          "price": 50.99
+        },
+        {
+          "nameAr": "شويبس رومان",
+          "nameEn": "Schweppes Pomegranate",
+          "price": 50.99
+        },
+        {
+          "nameAr": "سكوتش منت",
+          "nameEn": "Scotch Mint",
+          "price": 69.99
+        },
+        {
+          "nameAr": "سفن أب",
+          "nameEn": "Seven Up",
+          "price": 44.99
+        },
+        {
+          "nameAr": "صن شاين",
+          "nameEn": "Sunshine",
+          "price": 69.99
+        },
+        {
+          "nameAr": "تويست",
+          "nameEn": "Twist",
+          "price": 74.99
+        },
+        {
+          "nameAr": "في كولا",
+          "nameEn": "V Cola",
+          "price": 44.99
+        },
+        {
+          "nameAr": "مياه",
+          "nameEn": "Water",
+          "price": 14.99
+        }
+      ]
+    },
+    {
+      "slug": "shisha",
+      "nameAr": "الشيشة",
+      "nameEn": "Shisha",
+      "items": [
+        {
+          "nameAr": "فوريو",
+          "nameEn": "For You",
+          "price": 114.99
+        },
+        {
+          "nameAr": "مكس فوريو",
+          "nameEn": "For You Mix",
+          "price": 129.99
+        },
+        {
+          "nameAr": "مكس الدلوعة",
+          "nameEn": "Mix Al-Dalouah",
+          "price": 129.99
+        },
+        {
+          "nameAr": "لي طبي",
+          "nameEn": "Plastic Hose",
+          "price": 29.99
+        },
+        {
+          "nameAr": "لي عادي",
+          "nameEn": "Plastic Hose Normal",
+          "price": 19.99
+        },
+        {
+          "nameAr": "شيشة قص",
+          "nameEn": "Shisha Qas",
+          "price": 24.99
+        },
+        {
+          "nameAr": "شيشة سلوم",
+          "nameEn": "Shisha Salloum",
+          "price": 24.99
+        }
+      ]
+    }
+  ]
+}
