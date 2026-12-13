@@ -23,7 +23,7 @@
 | 2026-12-11 | Deposit receiving number | 01039052308 | Confirmed as supplied | Confirm recipient account ownership/name and whether both methods use same number |
 | 2026-12-11 | Deposit verification | Manager manually checks deposit and confirms booking in admin | Confirmed | Booking stays pending until manager confirmation |
 | 2026-12-11 | GitHub repository | Create a private repository named `4you-cafe-restaurant` using the GitHub account connected to the owner's VS Code | Confirmed | Inspect account/remotes first; no public repo, secrets, `.env`, or guest data in Git |
-| 2026-12-13 | GitHub account for current repository | `bevo80` | Confirmed | Owner instructed use of this account; created private `bevo80/4you-cafe-restaurant`. The existing `Bavleyhesham8/4you-cafe-restaurant` repository was left unchanged. |
+| 2026-12-13 | GitHub account for current repository | `bevo80` | Confirmed | Owner instructed use of this account; `bevo80/4you-cafe-restaurant` is now private. Its initial visibility check showed public despite the private-create flag; it was changed to private promptly. See `research/GITHUB_SETUP.md`. The existing `Bavleyhesham8/4you-cafe-restaurant` repository was left unchanged. |
 | 2026-12-11 | Admin scope | Admin manages site/menu content, prices, reservations, and confirmation workflow | Confirmed in principle | Exact staff roles and editable settings still open |
 | 2026-12-11 | Address | 4st Shebin, Salah El Din Square, Heliopolis | Supplied | Verify exact spelling and public map location before launch |
 | 2026-12-11 | Business contact digits | 0120445558401002041538 | Supplied, not verified | Likely two numbers; do not publish until split confirmed |

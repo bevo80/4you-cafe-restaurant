@@ -11,6 +11,8 @@
 
 The owner requested this account. The private repository was created after confirming that no repository with this name existed. The local `origin` now points here. The previous `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` remains intact; no force push or history rewrite was used.
 
+**Visibility incident:** Immediately after the first push, `gh repo view` reported `PUBLIC` despite `gh repo create --private`. The repository was changed to `PRIVATE` immediately and re-verified. The exact public interval is unknown. The pushed project notes include owner-supplied business contact/payment numbers; no credentials or populated environment files were staged. The owner should review whether those numbers need replacing. Changing visibility cannot guarantee that no public copy was accessed or cached.
+
 Verification:
 
 ```text

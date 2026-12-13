@@ -6,7 +6,7 @@
 
 **Project phase:** Neon/Vercel production preparation. The local Next.js app now has a Neon-backed owner CMS and reservation API; real booking intake remains disabled until owner settings are approved.
 **Production implementation:** Code is pushed to the private GitHub repository; no Neon project, credentials, schema application, Vercel project configuration, or deployment has been created.
-**Repository:** `bevo80/4you-cafe-restaurant` is private; `main` and `redesign` contain the initial project payload commit `4d1c329`. `origin` points to this repo; the previous `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` is preserved and was not changed.
+**Repository:** `bevo80/4you-cafe-restaurant` is private; `main` and `redesign` contain the project and setup record. `origin` points to this repo; the previous `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` is preserved and was not changed. GitHub briefly reported the new repo public after its first push; it was changed to private immediately, but the exact exposure interval is unknown.
 
 ## Current status
 
@@ -275,7 +275,7 @@ WORKING TREE: All project changes are pushed to origin; verify `git status` befo
 ACTIVE REFERENCE / FEATURE: Neon Postgres/Object Storage setup and Vercel deployment; booking intake is disabled by default
 FILES TO READ NEXT: AGENTS.md, OWNER_DECISIONS.md, docs/admin/NEON_SETUP.md, neon/migrations/20261213000100_owner_cms.sql
 BLOCKERS: No owner-created Neon/Vercel projects, credentials, SQL migration execution, live storage validation, or deployment; business booking and privacy rules remain unresolved
-OWNER INPUT NEEDED: Create the cloud resources and private env values; verify menu data; confirm deposit, time/capacity, cancellation, notification, and retention rules
-EXACT NEXT ACTION: Follow docs/admin/NEON_SETUP.md through Neon project linking, bucket provisioning, schema application, and synthetic local verification; do not deploy or enable real bookings until owner-approved settings are ready
+OWNER INPUT NEEDED: Review whether the owner-supplied contact/payment numbers in project notes need replacing after the brief public interval; create the cloud resources and private env values; verify menu data; confirm deposit, time/capacity, cancellation, notification, and retention rules
+EXACT NEXT ACTION: Review the visibility note in research/GITHUB_SETUP.md, then follow docs/admin/NEON_SETUP.md through Neon project linking, bucket provisioning, schema application, and synthetic local verification; do not deploy or enable real bookings until owner-approved settings are ready
 DO NOT REPEAT: Rebuild the CMS/API, invent prices/descriptions/policies, create cloud resources, share credentials in chat, or process real booking/evidence data
 ```
