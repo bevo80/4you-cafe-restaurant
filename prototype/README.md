@@ -16,6 +16,18 @@ Then open `http://localhost:4173/prototype/`.
 A server is required because the menu page fetches `../content/menu.json`; opening the HTML
 directly with `file://` will block that request.
 
+`python -m http.server` sends no `Cache-Control` header, so Chrome may reuse a previously loaded
+page or asset after an edit. If a page looks stale or unstyled, hard-reload with **Ctrl+F5** (or
+open it with a query string such as `?v=2`). HTML and assets are versioned with `?v=20261213k`;
+bump that token together in the four HTML files, their internal page links, the script link, the
+quick-form redirect in `site.js`, and the `tokens.css` import in `app.css` whenever CSS or JS
+changes. Internal page links carry the token so local navigation cannot reuse stale HTML.
+
+The map section embeds the owner-supplied Google Maps location above the footer on all public
+pages. It loads lazily and needs network access; the address and “Open in Google Maps” link remain
+usable if the iframe is blocked. Scroll reveals, the signature spotlight, and desktop photo
+parallax are progressive enhancements and are disabled for `prefers-reduced-motion`.
+
 ## Static client-preview deployment
 
 For a Vercel static preview, set **Root Directory** to `prototype`, **Framework Preset** to

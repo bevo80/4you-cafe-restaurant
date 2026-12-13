@@ -73,3 +73,20 @@
 - Vercel preview fix: the screenshot showed HTML/images without styles. The CSS depended on tokens in `docs/` outside the Vercel `prototype` root; made the deployed root self-contained with a synchronized token copy and menu JSON copy, and fixed the admin logo to use its local asset. Local HTTP returns 200 for app CSS, tokens, menu JSON, and the logo. Remote deployment is still pending.
 
 - Vercel preview fix pushed in `fbb2a62` to `Bavleyhesham8/4you-cafe-restaurant`. Preview root, app CSS, token CSS, menu JSON, and reservation route all returned HTTP 200; visual browser capture after deploy remains pending due no disk space.
+
+## Session 2026-12-13 — migration audit, live map, motion QA
+
+- Host/agent: OpenCode on Windows. Repository HEAD at session start: `648d72b`; newer toolkit commits `42482b5` and `fbb2a62` are present. Working tree already contained uncommitted UI edits; they were preserved.
+- Read the owner-supplied `MIGRATION.md` in full. Phase 1 is audit-only: wrote `AUDIT.md` and did **not** create a `redesign` branch, install dependencies, or port code.
+- Fixed the audit's above-the-fold accessibility defect: `.hero-copy` and `.hero-media` no longer use `.reveal`; the hero entrance is transform-only, so copy paints immediately and never waits on an IntersectionObserver. Added a `focusin` handler plus `html.js .reveal:focus-within` so keyboard focus cannot land on a transparent panel.
+- Added the owner's Google Maps embed above the footer on `index.html`, `menu.html`, and `reserve.html`: lazy iframe, translated `title`, aspect-ratio box, gold frame, and the supplied `maps.app.goo.gl` short link. Map strings added in Arabic and English.
+- Added motion: signature-card pointer spotlight (`--spot-x`/`--spot-y`), scroll-driven photo parallax with CSS `animation-timeline: view()` on desktop, hover lift, and the existing cross-document view transition.
+- Found and fixed a pre-existing mobile CSS bug: at ≤900px the deposit card became `position: static`, so its absolutely positioned image layer escaped and covered the reservation form. It stays `position: relative` now. This was the cause of the washed-out form initially misattributed to view transitions; the transitions were restored after verification.
+- Fixed WCAG 2.5.3 label-in-name on the language switch: the accessible name now includes the visible text (`"EN — التبديل إلى الإنجليزية"`, `"عربي — Switch to Arabic"`).
+- Fixed the open-nav “Book a table” CTA: generic `.site-nav a` rules were overriding the gold button's text colour, leaving light text on a gold fill (~1.6:1). A scoped rule restores dark-on-gold at 10.49:1.
+- Versioned internal page links and the quick-form redirect (`?v=20261213k`) so clicking through the local prototype cannot load a stale cached document/stylesheet. This was why the deposit-card wash briefly reappeared during review; the deployed preview is also stale at `fbb2a62`.
+- Verification: `node --check` passes for `site.js` and `admin.js`; `git diff --check` passes. Lighthouse reports 100 accessibility, 100 best practices, and 100 SEO with zero flagged failures on home, menu, and reserve. Zero horizontal overflow at 390, 320, and 1440 px; no console errors.
+- Local-only caching caveat: `python -m http.server` sends no `Cache-Control`, so Chrome can reuse a cached HTML document (observed: an unversioned `app.css` and the old `position: static` rule). Hard-reload or add a query string when reviewing after edits. Vercel revalidates HTML, so this does not affect the deployment.
+- Reduced-motion rules were reviewed in CSS; runtime emulation of `prefers-reduced-motion` is not exposed by the browser tooling, so the OS-level manual check remains open.
+- The Impeccable CLI is not installed (only `.impeccable/config.json`); no detector run is claimed. UI review used the installed skills and manual checks.
+- Pending: owner approval of the Phase 2 Next.js stack, parity checklist, and visual direction, plus the business inputs in `AUDIT.md` §13.

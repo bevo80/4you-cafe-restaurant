@@ -2,7 +2,7 @@
 
 > This is the working source of truth. Only explicitly confirmed owner answers belong in the Confirmed section.
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 ## Confirmed decisions
 
@@ -31,6 +31,12 @@
 | 2026-12-12 | Currency | Egyptian pound (EGP) for menu prices and the reservation deposit | Confirmed | Display `EGP`; no conversion or rounding assumptions |
 | 2026-12-12 | Default language | Arabic; English available through the language switch | Confirmed | Arabic RTL is the default document state; the switch persists the guest choice |
 | 2026-12-12 | Prototype photography | Licensed stock photography for the local prototype | Confirmed | Unsplash placeholders with recorded provenance; licensing must be manually re-verified and images replaced with owned/final photography before launch |
+| 2026-12-13 | Live map | Embed the supplied Google Maps location above the footer on every public page | Confirmed as supplied | Pin shows “4You Café & Restaurant”; short link `https://maps.app.goo.gl/ijFMa8hNWvkvBodW9`; iframe is lazy-loaded with a translated title |
+| 2026-12-13 | Motion direction | Scroll-triggered sections, interaction feedback, and creative transitions, using the installed frontend skills | Confirmed | CSS/native only; hero copy never waits on a reveal; parallax is desktop-only; reduced motion honored; no paid tools |
+| 2026-12-13 | Migration process | Read and apply `MIGRATION.md` before further UI work; audit first, implement after approval | Confirmed by owner instruction | `AUDIT.md` delivered; Phase 2 implementation is approved to start |
+| 2026-12-13 | Migration Phase 2 | Owner approved starting Phase 2 | Confirmed | Next.js stack, parity checklist, and visual direction accepted; scaffolding may begin after the current contrast fix is visually confirmed |
+| 2026-12-13 | Cost constraint | Free tools and services only | Confirmed | No paid plans, Motion+ components, or GSAP Club plugins |
+| 2026-12-13 | Admin editability | Admin can change menu images, prices, and the deposit amount | Reconfirmed | The local demo covers these; a production admin still requires an approved backend and authentication |
 
 ## Open questions
 
@@ -50,7 +56,7 @@
 - [ ] Numeral style for prices (Western Arabic digits proposed) and Arabic typography details.
 - [ ] Number of admins and role differences.
 - [ ] Notifications to manager and guest (WhatsApp, SMS, email, or on-screen only).
-- [ ] Exact address, map pin, social links, domain, and launch budget.
+- [ ] Confirm the exact address spelling; the map pin and short link are now supplied. Social links, domain, and launch budget remain open.
 
 ## Proposed defaults awaiting approval
 

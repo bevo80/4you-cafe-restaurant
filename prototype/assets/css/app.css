@@ -1,4 +1,4 @@
-@import url("./tokens.css");
+@import url("./tokens.css?v=20261213k");
 
 /* ==========================================================================
    4YOU — Gold Hour prototype
@@ -1909,7 +1909,10 @@ html.js .reveal.is-visible {
   }
 
   .deposit-card {
-    position: static;
+    /* Must stay positioned: its ::before is an absolutely positioned image
+       layer. `static` let that layer escape and cover the whole form. */
+    position: relative;
+    inset-block-start: auto;
   }
 }
 
@@ -2109,7 +2112,7 @@ html.js .reveal.is-visible {
 .reserve-form .field label{line-height:1.5}
 .reserve-form{position:relative;isolation:isolate;padding:clamp(20px,3vw,34px);background:linear-gradient(145deg,color-mix(in srgb,var(--color-surface) 95%,var(--color-accent-soft)),color-mix(in srgb,var(--color-canvas) 94%,white));border:1px solid color-mix(in srgb,var(--color-accent) 28%,var(--color-border));border-radius:var(--radius-lg);box-shadow:0 20px 48px color-mix(in srgb,var(--color-text-primary) 7%,transparent)}
 .reserve-layout{position:relative;isolation:isolate;border-radius:var(--radius-lg);background:linear-gradient(90deg,color-mix(in srgb,var(--color-canvas) 96%,transparent),color-mix(in srgb,var(--color-canvas) 88%,transparent)),url("../img/band-interior.jpg") center/cover}
-.reserve-form::before{content:"";position:absolute;inset-block-start:0;inset-inline-end:0;inline-size:9rem;block-size:9rem;z-index:0;background:radial-gradient(circle at top right,color-mix(in srgb,var(--color-accent) 20%,transparent),transparent 72%);pointer-events:none}
+.reserve-form::before{content:"";position:absolute;inset-block-start:0;inset-inline-end:0;inline-size:9rem;block-size:9rem;z-index:0;background:radial-gradient(60% 60% at 100% 0%,color-mix(in srgb,var(--color-accent) 18%,transparent),transparent);pointer-events:none}
 .reserve-form>*{position:relative;z-index:1}.reserve-form [hidden]{display:none!important}
 .deposit-card{overflow:hidden;isolation:isolate;border-radius:var(--radius-lg);box-shadow:0 22px 54px color-mix(in srgb,var(--brand-black) 22%,transparent)}
 .deposit-card::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(145deg,color-mix(in srgb,var(--color-dark-canvas) 84%,transparent),color-mix(in srgb,var(--color-dark-canvas) 96%,transparent)),url("../img/band-interior.jpg") center/cover;opacity:.6;pointer-events:none}
@@ -2195,3 +2198,241 @@ html.js .reveal.is-visible {
 .reserve-band .booking-bar .field input[type="date"]{box-sizing:border-box;min-inline-size:0;max-inline-size:100%;padding-inline:8px;direction:ltr;text-align:left;font-size:clamp(12px,.9em,14px);font-variant-numeric:tabular-nums}
 @media(max-width:900px){.reserve-band .booking-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.reserve-band .booking-bar{grid-template-columns:minmax(0,1fr)}}
+
+/* -----------------------------------------------------------------------
+   Location map + scroll motion
+   Transform/opacity only. All new motion is disabled for reduced motion.
+   ----------------------------------------------------------------------- */
+
+/* Above-the-fold entrance is transform-only so hero text is painted
+   immediately and never waits on an IntersectionObserver. */
+@keyframes hero-rise {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+
+@keyframes hero-photo-in {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+.hero-copy > * {
+  animation: hero-rise 680ms var(--ease-out) backwards;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 40ms; }
+.hero-copy > :nth-child(3) { animation-delay: 90ms; }
+.hero-copy > :nth-child(4) { animation-delay: 140ms; }
+.hero-copy > :nth-child(5) { animation-delay: 190ms; }
+
+.hero-media .arch-frame img {
+  animation: hero-photo-in 1100ms var(--ease-out) backwards;
+}
+
+html.js .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* Map ------------------------------------------------------------------ */
+.map-section {
+  background:
+    radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--color-accent-soft) 42%, transparent), transparent 46%),
+    var(--color-canvas);
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.map-copy h2 {
+  margin-block-end: var(--space-3);
+}
+
+.map-address {
+  display: grid;
+  gap: 4px;
+  margin-block: 0 var(--space-4);
+  max-inline-size: 32ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.map-address .latin {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  letter-spacing: 0.015em;
+}
+
+.map-note {
+  max-inline-size: 36ch;
+  color: var(--color-text-secondary);
+}
+
+.map-link {
+  margin-block-start: var(--space-5);
+}
+
+.result-panel,
+#reserve-form {
+  scroll-margin-block-start: calc(var(--header-h) + var(--space-4));
+}
+
+.map-link span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.map-frame {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 16 / 10;
+  max-inline-size: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent-strong) 52%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow:
+    0 26px 60px color-mix(in srgb, var(--color-text-primary) 14%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-accent-strong) 12%, transparent) inset;
+}
+
+.map-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: inherit;
+  filter: saturate(0.94) contrast(1.02);
+}
+
+/* Decorative artwork and parallax must not create page overflow. */
+.signature,
+.band-media {
+  overflow: clip;
+}
+
+/* Interactive signature cards ------------------------------------------ */
+.signature-item {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-sm);
+}
+
+.signature-item::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    210px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+  pointer-events: none;
+}
+
+.signature-item.is-lit::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .signature-item {
+    transition:
+      border-color var(--duration-base) var(--ease-current),
+      transform 260ms var(--ease-out);
+  }
+
+  .signature-item:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Light scroll parallax, progressive enhancement only. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .story-media .arch-frame img,
+    .band-media img {
+      animation: gentle-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes gentle-parallax {
+  from { transform: translateY(-16px) scale(1.04); }
+  to { transform: translateY(16px) scale(1.04); }
+}
+
+@media (max-width: 900px) {
+  .map-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .map-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-address,
+  .map-note {
+    max-inline-size: 46ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-frame {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+  }
+
+  .map-section {
+    padding-block-end: var(--space-7);
+  }
+}
+
+@media (max-width: 360px) {
+  .map-frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .hero-media .arch-frame img,
+  .story-media .arch-frame img,
+  .band-media img {
+    animation: none;
+  }
+
+  .signature-item,
+  .signature-item.is-lit {
+    transform: none;
+  }
+
+  .signature-item::before {
+    display: none;
+  }
+}
+
+/* The drawer's gold CTA is an anchor inside `.site-nav`, whose generic link
+   rules override `.btn--gold` at higher specificity. Restore the button's
+   dark-on-gold palette; it was measured at ~1.6:1 before this rule. */
+.site-nav a.nav-cta {
+  color: var(--color-on-accent);
+}
+
+.site-nav a.nav-cta:hover,
+.site-nav a.nav-cta:focus-visible {
+  background: var(--color-accent-strong);
+  color: var(--color-canvas);
+}

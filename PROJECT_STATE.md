@@ -2,8 +2,9 @@
 
 > Update this file at the beginning/end of each work session and after every major phase change. See `10_CONTEXT_CONTINUITY_AND_HANDOFF.md`.
 
-**Last updated:** 2026-12-12  
-**Project phase:** “Gold Hour” local prototype built / visual QA complete / owner review and remaining policy inputs pending; frontend toolkit discovery resumed 2026-12-12
+**Last updated:** 2026-12-13
+
+**Project phase:** “Gold Hour” local prototype built / migration audit delivered / map + motion QA passed / Phase 2 awaits owner approval and remaining policy inputs
 **Production implementation:** Not started. Local prototype allowed; deployment, domain, and paid services are not approved.  
 **Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (run `git log -1` for latest). Pushes use remote `4you`; the legacy `origin` is broken.
 
@@ -30,7 +31,13 @@
 - [x] Licensed stock photography selected for the prototype; provenance recorded in `prototype/CREDITS.md`.
 - [x] Local static prototype built for home, menu, and reservation request.
 - [x] Visual QA at 1440×900, 390×844, and 320 px in Arabic and English; no horizontal overflow and no console errors.
+- [x] Above-the-fold hero no longer depends on a scroll reveal; keyboard focus reveals any hidden panel.
+- [x] Supplied Google Maps location embedded above the footer on all public pages, with a translated title and short-link CTA.
+- [x] Scroll reveals, signature spotlight, desktop photo parallax, and cross-document route transition implemented with reduced-motion overrides.
+- [x] Lighthouse 100 accessibility, 100 best practices, and 100 SEO with zero flagged failures on home, menu, and reserve.
+- [x] Migration Phase 1 audit delivered in `AUDIT.md`; no migration code, branch, or dependency was created.
 - [ ] Owner visual sign-off on the prototype.
+- [ ] Owner approval of the Phase 2 Next.js stack, parity checklist, and visual direction.
 - [ ] Deposit amount, opening hours/time slots, cancellation policy, admin roles/auth, contact-number publication approval, numeral style, and final photography still required.
 - [ ] Production stack decision and implementation.
 - [ ] Replace the legacy broken `origin` remote with the verified repository (owner approval required).
@@ -100,17 +107,18 @@
 - Notifications to manager and guest (WhatsApp, SMS, email, or on-screen only).
 - Confirm the business contact digit string `0120445558401002041538`, its split, and whether the numbers plus receiving number `01039052308` may be published.
 - Final photography source and rights; replacement of prototype stock images.
-- Exact address spelling, map pin, social links, domain, and launch budget.
+- Exact address spelling; the map pin and short link are supplied. Social links, domain, and launch budget remain open.
 - Approval to replace the broken `origin` remote.
 - Production stack and architecture approval.
 
 ## Current next actions
 
-1. Owner reviews the local prototype visually and signs off or requests changes.
-2. Collect the remaining business inputs: deposit amount, hours/slots/capacity, cancellation policy, admin roles/auth, contact publication, numeral style, final photography.
-3. Agree the production stack and admin scope, then plan the backend, validation, storage, and notification work.
-4. Obtain approval to point `origin` at the verified private repository.
-5. Keep decisions and evidence in the repository, not chat.
+1. Owner reviews the local prototype visually and signs off or requests changes, including the new map and motion.
+2. Owner approves or rejects the Phase 2 proposal in `AUDIT.md`: Next.js stack, parity checklist, and visual direction.
+3. Collect the remaining business inputs: deposit amount, hours/slots/capacity, cancellation policy, admin roles/auth, contact publication, numeral style, final photography.
+4. After Phase 2 approval, create `redesign`, port parity first, then redesign/motion; keep the static prototype runnable.
+5. Obtain approval to point `origin` at the verified private repository.
+6. Keep decisions and evidence in the repository, not chat.
 
 ## Frontend toolkit discovery checkpoint (2026-12-12)
 
@@ -231,3 +239,14 @@ DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic
 - Vercel preview `https://4you-cafe-restaurant-three.vercel.app/` returns HTTP 200. CSS, local token CSS, menu JSON, and reservation page routes each return HTTP 200.
 - Direct browser visual capture was not performed after deployment because the local machine has no available disk space. Owner should hard-refresh the preview and review it; report any remaining styling issue.
 - The deployment is for client review only. Prototype booking/admin data remains browser-only and is not suitable for real customer operations.
+
+
+## Migration audit, map, and motion (2026-12-13)
+
+- Phase 1 of `MIGRATION.md` is complete in `AUDIT.md`: inventory, 12 defects, framework rationale (Next.js App Router + TypeScript + Tailwind + Motion + GSAP core), phased plan, parity checklist, visual direction, and approval gate. No `redesign` branch, dependency, or migration code exists.
+- The local prototype now has the owner's Google Maps location above the footer on all three public pages, a transform-only hero entrance, keyboard-focus reveal protection, a signature-card pointer spotlight, desktop photo parallax, and a verified cross-document route transition.
+- Fixed a pre-existing `position: static` deposit-card bug that covered the reservation form at ≤900px, and a WCAG 2.5.3 label-in-name failure on the language switch.
+- Verified: `node --check` on both scripts, `git diff --check`, zero horizontal overflow at 1440/390/320, no console errors, and Lighthouse 100 accessibility / 100 best practices / 100 SEO on home, menu, and reserve.
+- Assets and internal page links use `?v=20261213k`. The open-nav “Book a table” CTA was fixed from ~1.6:1 to 10.49:1 contrast. All changes are uncommitted and **not deployed**; the Vercel preview still reflects `fbb2a62`, so it must not be used to review the map, motion, or reservation-form fixes. Local preview requires HTTP: `python -m http.server 4173` from the repo root.
+- Local caching caveat: `python -m http.server` sends no `Cache-Control`, so Chrome can reuse stale HTML/assets after edits. Hard-reload (Ctrl+F5) or add a query string. This does not affect Vercel.
+- Exact next action: owner reviews the local prototype, then approves or rejects the Phase 2 stack/parity/visual direction in `AUDIT.md`.

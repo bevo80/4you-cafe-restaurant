@@ -33,7 +33,7 @@
       "nav.menu": "المنيو",
       "nav.reserve": "حجز طاولة",
       "lang.switch": "EN",
-      "lang.switchAria": "التبديل إلى الإنجليزية",
+      "lang.switchAria": "EN — التبديل إلى الإنجليزية",
       "cta.book": "احجز طاولة",
       "cta.explore": "اكتشف المنيو",
       "nav.toggle": "القائمة",
@@ -123,6 +123,12 @@
       "reserve.step2Body": "تتحقق الإدارة من التحويل.",
       "reserve.step3": "تأكيد الحجز",
       "reserve.step3Body": "يتم تأكيد الطلب يدويًا.",
+      "map.eyebrow": "موقعنا",
+      "map.title": "على الخريطة",
+      "map.city": "مصر الجديدة، القاهرة",
+      "map.note": "افتح الموقع في خرائط جوجل للحصول على الاتجاهات.",
+      "map.open": "افتح في خرائط جوجل",
+      "map.titleAttr": "خريطة موقع 4YOU على خرائط جوجل",
       "footer.tagline": "مقهى ومطعم في قلب مصر الجديدة.",
       "footer.prototype": "نموذج تصميم أولي — بيانات المنيو من الموقع الحالي، والمواعيد للعرض فقط.",
       "footer.credits": "مصادر الصور",
@@ -138,7 +144,7 @@
       "nav.menu": "Menu",
       "nav.reserve": "Reserve",
       "lang.switch": "عربي",
-      "lang.switchAria": "Switch to Arabic",
+      "lang.switchAria": "عربي — Switch to Arabic",
       "cta.book": "Book a table",
       "cta.explore": "Explore the menu",
       "nav.toggle": "Menu",
@@ -228,6 +234,12 @@
       "reserve.step2Body": "The team verifies the transfer.",
       "reserve.step3": "Booking confirmed",
       "reserve.step3Body": "The request is confirmed manually.",
+      "map.eyebrow": "Find us",
+      "map.title": "On the map",
+      "map.city": "Heliopolis, Cairo",
+      "map.note": "Open the location in Google Maps for directions.",
+      "map.open": "Open in Google Maps",
+      "map.titleAttr": "4YOU location on Google Maps",
       "footer.tagline": "A cafe and restaurant in the heart of Heliopolis.",
       "footer.prototype": "Design prototype — menu data from the current site; time slots are for display only.",
       "footer.credits": "Photo credits",
@@ -324,6 +336,10 @@
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
     });
 
+    $$("[data-i18n-title]").forEach((el) => {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+    });
+
     $$("[data-i18n-alt]").forEach((el) => {
       el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
     });
@@ -352,12 +368,14 @@
 
   /* ------------------------------------------------------------ Reveal */
   const reveals = $$(".reveal");
+  const showReveal = (el) => el.classList.add("is-visible");
+
   if ("IntersectionObserver" in window && reveals.length) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            showReveal(entry.target);
             observer.unobserve(entry.target);
           }
         });
@@ -366,7 +384,47 @@
     );
     reveals.forEach((el) => observer.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach(showReveal);
+  }
+
+  // Keyboard focus must never land on content that is still transparent.
+  document.addEventListener("focusin", (event) => {
+    const panel = event.target.closest ? event.target.closest(".reveal") : null;
+    if (panel) showReveal(panel);
+  });
+
+  /* ------------------------------------------- Signature card spotlight */
+  const signatureGrid = $(".signature-grid");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  if (signatureGrid) {
+    let spotFrame = 0;
+    let spotEvent = null;
+
+    signatureGrid.addEventListener(
+      "pointermove",
+      (event) => {
+        if (!finePointer.matches || reducedMotion.matches || event.pointerType !== "mouse") return;
+        spotEvent = event;
+        if (spotFrame) return;
+        spotFrame = window.requestAnimationFrame(() => {
+          spotFrame = 0;
+          if (!spotEvent) return;
+          const card = spotEvent.target.closest(".signature-item");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--spot-x", `${spotEvent.clientX - rect.left}px`);
+          card.style.setProperty("--spot-y", `${spotEvent.clientY - rect.top}px`);
+          card.classList.add("is-lit");
+        });
+      },
+      { passive: true }
+    );
+
+    signatureGrid.addEventListener("pointerleave", () => {
+      spotEvent = null;
+      $$(".signature-item.is-lit", signatureGrid).forEach((card) => card.classList.remove("is-lit"));
+    });
   }
 
   /* --------------------------------------------------------- Time slots */
@@ -443,7 +501,7 @@
         party: String(data.get("party") || ""),
       };
       sessionStorage.setItem("4you-booking", JSON.stringify(booking));
-      window.location.href = "reserve.html";
+      window.location.href = "reserve.html?v=20261213k";
     });
   }
 
