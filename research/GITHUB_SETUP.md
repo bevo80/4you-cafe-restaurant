@@ -1,5 +1,32 @@
 # 4YOU — GitHub Repository Setup
 
+## Current destination (2026-12-13)
+
+**Repository:** `https://github.com/bevo80/4you-cafe-restaurant`
+**Visibility:** PRIVATE (verified)
+**Default branch:** `main` (verified)
+**Initial project payload commit:** `4d1c32905a915e52530954ae529d39c9c06099e7`
+**Pushed branches:** `main`, `redesign` (both pointed to the initial payload commit when verified)
+**Authenticated GitHub CLI account:** `bevo80`
+
+The owner requested this account. The private repository was created after confirming that no repository with this name existed. The local `origin` now points here. The previous `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` remains intact; no force push or history rewrite was used.
+
+Verification:
+
+```text
+$ gh repo view bevo80/4you-cafe-restaurant --json nameWithOwner,visibility,url,defaultBranchRef
+{"defaultBranchRef":{"name":"main"},"nameWithOwner":"bevo80/4you-cafe-restaurant",
+ "url":"https://github.com/bevo80/4you-cafe-restaurant","visibility":"PRIVATE"}
+
+$ git ls-remote --heads origin
+4d1c32905a915e52530954ae529d39c9c06099e7  refs/heads/main
+4d1c32905a915e52530954ae529d39c9c06099e7  refs/heads/redesign
+```
+
+GitHub CLI authentication is connected to `bevo80`; the VS Code Accounts menu is separate and was not changed.
+
+## Previous repository (2026-12-11)
+
 **Setup date:** 2026-12-11
 **Repository:** `https://github.com/Bavleyhesham8/4you-cafe-restaurant`
 **Visibility:** PRIVATE (verified)

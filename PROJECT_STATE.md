@@ -5,8 +5,8 @@
 **Last updated:** 2026-12-13
 
 **Project phase:** Neon/Vercel production preparation. The local Next.js app now has a Neon-backed owner CMS and reservation API; real booking intake remains disabled until owner settings are approved.
-**Production implementation:** Code and setup instructions are local only. No Neon project, credentials, schema application, Vercel project configuration, or deployment has been created.
-**Repository:** `redesign` at `6fbedc6` before this uncommitted work. `4you` points to the owner-designated repository; `origin` remains the separate `bevo80/4you_cafe` remote. No commit or push was made.
+**Production implementation:** Code is pushed to the private GitHub repository; no Neon project, credentials, schema application, Vercel project configuration, or deployment has been created.
+**Repository:** `bevo80/4you-cafe-restaurant` is private; `main` and `redesign` contain the initial project payload commit `4d1c329`. `origin` points to this repo; the previous `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` is preserved and was not changed.
 
 ## Current status
 
@@ -270,8 +270,8 @@ DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic
 ```text
 CURRENT PHASE: Neon/Vercel production preparation; local CMS and reservation APIs implemented
 LAST COMPLETED CHECKPOINT: Neon integration typecheck, 9 tests, production build, and production dependency audit pass
-CURRENT BRANCH / COMMIT: redesign @ 6fbedc6 (current changes uncommitted)
-WORKING TREE: Existing uncommitted project work plus Neon migration changes; preserve all changes
+CURRENT BRANCH / COMMIT: redesign tracks origin/redesign; initial project payload commit is 4d1c329
+WORKING TREE: All project changes are pushed to origin; verify `git status` before starting the next task
 ACTIVE REFERENCE / FEATURE: Neon Postgres/Object Storage setup and Vercel deployment; booking intake is disabled by default
 FILES TO READ NEXT: AGENTS.md, OWNER_DECISIONS.md, docs/admin/NEON_SETUP.md, neon/migrations/20261213000100_owner_cms.sql
 BLOCKERS: No owner-created Neon/Vercel projects, credentials, SQL migration execution, live storage validation, or deployment; business booking and privacy rules remain unresolved

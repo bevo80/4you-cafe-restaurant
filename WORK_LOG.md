@@ -348,3 +348,13 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - **Validation:** `npm run typecheck`, `npm test` (9/9), `npm run build`, and `npm audit --omit=dev` pass. Tests include reservation-disabled/no-local-storage behavior, server submission, and multipart request size enforcement.
 - **Limitations:** No Neon/Vercel project or secret exists in this workspace; actual SQL execution, login, bucket access control, live uploads, deployed preview, and production behavior remain unverified. No commit, push, or deployment was performed.
 - **Exact next action:** Owner follows `docs/admin/NEON_SETUP.md` to create/link the Neon project, deploy buckets, apply the schema, and run synthetic local validation. Only then configure Vercel Preview/Production variables and deploy a preview; keep reservations disabled until the unresolved business and privacy rules are approved.
+
+
+## GitHub account connection and initial project push (2026-12-13)
+
+- **Authentication:** Completed GitHub CLI device sign-in as the owner-requested `bevo80` account. VS Code's separate account sign-in remains an owner UI setting if they want the editor itself switched.
+- **Target verification:** The previous `origin` URL (`bevo80/4you_cafe`) did not exist. GitHub showed no repository under `bevo80`; after owner confirmation, created the private `bevo80/4you-cafe-restaurant` repository.
+- **Remote safety:** Updated only `origin` to the new repository. Kept the existing `4you` remote to `Bavleyhesham8/4you-cafe-restaurant` unchanged.
+- **Push:** Committed the reviewed project as `4d1c329` (`feat: add Neon-backed owner CMS and reservation workflow`) and pushed it without force to `main` and `redesign`. Confirmed both remote refs pointed to the commit and `main` was configured as the default branch.
+- **Security:** Staged file review and credential-pattern scan found no actual credentials or environment values; `.env.example` contains placeholders only. No deployment or cloud resource provisioning was performed.
+- **Next:** The repository setup record is included in this follow-up push. Owner can proceed with `docs/admin/NEON_SETUP.md`; cloud configuration and deployment remain owner-controlled.
