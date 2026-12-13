@@ -7,8 +7,9 @@ public menu/reservation experience and the admin dashboard.
 
 **Direction approved.** The owner selected “Gold Hour” on 2026-12-11. The synthesis and
 experience architecture are in `research/REFERENCE_SYNTHESIS.md`. A semantic token baseline with
-measured contrast lives in `tokens/tokens.css` and `tokens/README.md`. No production UI has been
-implemented yet; font files, numeral style, and final visual review remain open.
+measured contrast lives in `tokens/tokens.css` and `tokens/README.md`. The Next.js public experience
+and owner CMS UI are implemented locally; Supabase configuration, live project validation, final
+photography, and owner visual review remain open.
 
 ## Structure
 

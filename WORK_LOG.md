@@ -1,4 +1,4 @@
-﻿# 4YOU — Work Log
+# 4YOU — Work Log
 
 Append meaningful work blocks. Do not log secrets, credentials, guest data, or deposit evidence.
 
@@ -240,3 +240,111 @@ Append meaningful work blocks. Do not log secrets, credentials, guest data, or d
 - Local caching caveat: `python -m http.server` sends no `Cache-Control`; Chrome can reuse a cached HTML document and load an older unversioned `app.css`. This produced one stale screenshot during QA. Use a hard reload or a query string when reviewing locally. Vercel revalidates HTML, so the deployment is unaffected.
 - Asset cache token bumped through `?v=20261213j` on all HTML links and the `tokens.css` import. All changes remain uncommitted.
 - Next: owner reviews the prototype and signs off; owner approves the Phase 2 stack, parity checklist, and visual direction; remaining business inputs (deposit amount, hours/slots/capacity, cancellation policy, admin roles/auth, contact publication) are still required.
+
+
+## Phase 2 parity migration on `redesign` branch (2026-12-13)
+
+- **Branching:** Committed the Phase 1 audit and prototype map/motion/contrast QA checkpoint on `main` (`6fbedc6`), then created and switched to `redesign`. `prototype/` remains intact and runnable.
+- **Stack scaffolded:** Next.js 15.5.29 (App Router), React 19, TypeScript (`strict: true`), Tailwind CSS v4, `motion`, `gsap` (free core only), and Vitest + Testing Library.
+- **Domain & state:** Created typed domain models (`src/types/domain.ts`), storage helpers preserving all 4 keys (`4you-lang`, `4you-booking`, `4you-demo-reservations-v1`, `4you-prototype-settings-v1`), `LanguageProvider` (`ar`/`rtl` default, `en`/`ltr` switch, Arabic plural rules), `DemoSettingsProvider`, and build-time `content/menu.json` import (`src/lib/menu.ts`, 20 categories / 183 items).
+- **Routes & shell:** Ported `SiteHeader`, `SiteFooter`, `MapSection`, `/` (Home), `/menu` (Menu), `/reserve` (Reserve), `/admin` (Admin demo with `noindex, nofollow`), `/credits`, and branded `not-found.tsx`.
+- **Verification:** `npm run typecheck` (`tsc --noEmit`) passed with 0 errors; `npm test` passed all 6 tests in `src/test/parity.test.tsx`; `npm run build` (`next build`) passed compilation, linting, type-checking, and static generation for all 8 routes.
+- **Next:** Phase 3 redesign & Motion/GSAP ScrollTrigger polish, followed by Phase 4 Lighthouse & visual parity verification at 1440/390/320 px.
+
+
+## Phase 3 redesign & Motion/GSAP polish + Phase 4 build verification (2026-12-13)
+
+- **UI primitives:** Added reusable `Button` (`gold`, `outline`, `ghost`), `Card` (`light`, `canvas`, `dark`), and `EmptyState` under `src/components/ui/`.
+- **Motion & scroll storytelling:** Added `MotionShell` (`MotionConfig reducedMotion="user"`) in `src/app/layout.tsx` and cross-page `src/app/template.tsx` (`transform` + `opacity`, `220ms`, never hiding initial content). Added transform-only hero entrance and lazy-loaded GSAP + ScrollTrigger on `/` (`HomeClient.tsx`) for desktop (`>= 768px`, non-reduced-motion) signature-card stagger and story-photo parallax (`±5%`).
+- **Verification:** `npm run typecheck` (`tsc --noEmit`) passed (0 errors); `npm test` passed 6/6 Vitest tests; `npm run build` (`next build`) compiled cleanly in 6.1s, passed lint/typecheck, and statically prerendered all 8 routes (`/`, `/_not-found`, `/admin`, `/credits`, `/menu`, `/reserve`).
+- **Remaining:** Live browser Lighthouse mobile/desktop run and visual RTL/LTR screenshot inspection at 1440/390/320 px, plus owner business inputs before production backend work.
+
+
+## Atmospheric photo backdrops, scroll-rotating culinary plate, and `animate` skill pass (2026-12-13)
+
+- **Toolkit & skills applied:** Read `FRONTEND_AI_TOOLKIT_SETUP.md` and `.agents/skills/animate/SKILL.md` (Emil Kowalski animation philosophy: `transform`/`opacity` only, `cubic-bezier(0.23, 1, 0.32, 1)` ease-out, `prefers-reduced-motion` gating, hover pointer gating).
+- **UI & photo-backdrop refresh:** Replaced flat beige dominance on `/` with rich dark photographic backdrops + readable espresso scrims across the Hero (`/img/band-interior.jpg`), Signature Dish cards (per-dish photography + hover scale + mouse spotlight), Story Showcase (`/img/footer-interior.jpg`), Quick Booking Band (`/img/coffee-cups.jpg`), and Visit Policy card (`/img/story-chef.jpg`). Upgraded `/menu` and `/reserve` hero headers with distinct photo backdrops.
+- **Scroll-rotating culinary plate:** Added `.plate-stage` / `.plate-disc` / `.plate-orbit` in `src/app/globals.css` and `src/components/HomeClient.tsx` — a gold-rimmed circular dish centerpiece that rotates `0 → 360deg` scrubbed to scroll via lazy-loaded GSAP ScrollTrigger (`scrub: 0.6`), paired with a counter-rotating dashed gold star orbit (`0 → -120deg`), disabled under `prefers-reduced-motion: reduce`.
+- **Menu interactive pill:** Added `Motion` `layoutId="active-category-pill"` spring transition on category filter chips in `src/components/MenuClient.tsx`.
+- **Verification:** `npm run typecheck` passed (0 errors); `npm test` passed 6/6; `npm run build` passed in 3.6s across all 8 static routes. Server started on `http://localhost:3000`.
+
+
+## Extended photo backdrops & scroll-rotating emblems to `/menu` and `/reserve` (2026-12-13)
+
+- **Menu (`/menu`, `src/components/MenuClient.tsx`):** Added a scroll-linked rotating culinary plate emblem (`gsap-menu-plate`) in the hero, switched the sticky toolbar and menu body to dark photographic backdrops (`/img/band-interior.jpg` + espresso scrim), gave each of the 20 category headers a category-image banner (`getCategoryImage`), and added ScrollTrigger category-header reveals + hover image zoom on dish cards while keeping `layoutId="active-category-pill"` and all search/filter/override parity intact.
+- **Reserve (`/reserve`, `src/components/ReserveClient.tsx`):** Added a scroll-linked rotating plate emblem (`gsap-reserve-plate`) in the hero, wrapped the reservation form, deposit card, live summary, and result confirmation panel in an atmospheric interior photo backdrop (`/img/footer-interior.jpg` + espresso scrim) with dark glass surfaces and Motion entrance transitions.
+- **Verification:** `npm run typecheck` passed (0 errors); `npm test` passed 6/6; `npm run build` passed in 3.9s; server running at `http://localhost:3000`.
+
+
+## Scroll, menu, and reservation motion polish (2026-12-13)
+
+- **Header scroll progress:** Replaced React state updates during scroll with direct `is-scrolled` class toggling and a CSS `scaleX` scroll-progress transform. The existing rAF-throttled scroll and resize handler now updates the progress variable without a page re-render on every frame.
+- **Menu scrolling:** Added rAF-throttling and duplicate-category guards to the passive scroll spy, added active rail-button metadata, and kept the active category visible on horizontally scrollable mobile rails. Category reveals and GSAP motion now run only on fine-pointer desktop screens and remain reduced-motion gated.
+- **Reservation state:** Added submit locking, `aria-busy`, disabled submit feedback, cancellation-safe file-reader cleanup, and a 180 ms form exit before the 350 ms result panel entry. Success and "new request" scrolling now honor `prefers-reduced-motion`.
+- **Touch/pointer polish:** Added consistent button disabled/press feedback and fine-pointer-only menu/back-to-top hover lift. `transition: all` and category-header entrance reveals were removed from this pass.
+- **Verification:** `npm run typecheck` passed; `npm test` passed 6/6; `npm run build` passed and statically generated all 8 routes. Live browser checks confirmed the header progress scale updates, 390 px menu viewport has no horizontal document overflow, and a synthetic valid reservation reaches the result panel with pending/manual-review messaging.
+
+
+## Alternating dish reveals and bottom location ornament (2026-12-13)
+
+- **Purpose:** Spatial consistency and occasional delight in the signature-dish and location sections, not persistent UI motion.
+- **Dish cards:** Extended the existing `.dish-slide` IntersectionObserver reveal to settle with alternating side travel and rotation (`-20 px / -3 degrees` or `20 px / 3 degrees`, desktop; `-12 px / -2 degrees` or `12 px / 2 degrees`, mobile). Cards settle to `translate(0)`, `rotate(0)`, and `scale(1)`.
+- **Bottom map:** Replaced the initial while-in-view implementation with the existing lightweight `useDishSlideReveal` observer so map text and frame reveal once with alternating side entry, preserve reduced-motion behavior, and remain testable without an additional viewport-motion dependency.
+- **Bottom ornament:** Added a compact 56 px gold star-in-orbit ornament before the map section across public pages. It is decorative, static, and does not compete with the content or map controls.
+- **Mobile:** Added a 639 px maximum breakpoint for lower side travel and rotation. Live mobile verification found no horizontal document overflow, and the signature cards and bottom ornament remain within the viewport.
+- **Verification:** `npm run typecheck` passed, Vitest passed 6/6, and `npm run build` passed after the map reveal replacement. Live browser verification confirmed the dish reveal and bottom ornament without horizontal overflow.
+
+
+## Owner CMS implementation and mobile polish (2026-12-13)
+
+- **Owner choices:** Recorded the approved secure backend (Supabase Auth, PostgreSQL/RLS, Storage) and one owner account with full CMS access in `OWNER_DECISIONS.md`; technical decisions added to `DECISION_LOG.md`.
+- **CMS:** Added the owner-only sign-in gate, server-side owner check, Supabase middleware/clients, public content mapping, protected category/item/settings writes, media management, bilingual copy editor, business address/map URL controls, and a setup/seed guide. Added sortable category/dish order, publish/availability controls, and unavailable-item messaging.
+- **Media & mobile:** Fixed media-key mismatches and added the reservation hero image to the media editor. Uploads accept JPEG/PNG/WebP/AVIF, resize to a 1920px maximum dimension, encode to WebP, and enforce size limits. Added an admin-managed photo divider to occupy the home page's lower whitespace without adding heavy motion.
+- **Safety:** The admin is unavailable until Supabase is configured and the signed-in user is allowlisted. RLS protects writes. Reservation requests and transfer evidence remain local demo storage; no real guest records or cloud project were created. Removed the public footer link to the owner route.
+- **Dependency audit:** `npm audit fix --dry-run` showed the only fix required a breaking Next upgrade. Added a compatible PostCSS `8.5.35` override instead; `npm audit --omit=dev` reports 0 vulnerabilities.
+- **Validation:** `npm run typecheck` passed; `npm test` passed 6/6; `npm run build` passed. The build server returned HTTP 200 for `/` and `/admin`. Browser checks on `/`, `/menu`, `/reserve`, and `/admin` also returned 200; after transitions settled, document width matched the browser harness's 300px and 244px CSS viewports, with no horizontal overflow. Supabase login/RLS/upload/database flows remain unverified without a project.
+- **Worktree:** Branch `redesign`, base commit `6fbedc6`; all task changes remain uncommitted and must be preserved. Owner remotes were inspected; no push or commit performed.
+- **Next:** Owner configures the approved Supabase project locally, applies `supabase/migrations/20261213000100_owner_cms.sql`, allowlists the owner account, then validate RLS and seed the menu. Do not use the current reservation form for real guests.
+
+
+## Vercel hosting and database recommendation (2026-12-13)
+
+- Owner stated Vercel is the intended hosting target and asked which database suits the app.
+- Reviewed current official Vercel and Supabase documentation. Vercel's own Postgres product is no longer available to new projects; Vercel Marketplace supports external providers including Supabase and Neon. Supabase is the best fit because the CMS already uses its Postgres, Auth, RLS, and Storage APIs.
+- Supabase Free currently includes 500 MB database and 1 GB file storage, but pauses projects after one week of inactivity and has no automatic backups. Pro starts at $25/month with daily backups retained 7 days and no inactivity pause. Given the existing free-tools constraint, Free is acceptable for preview/testing only; real reservations require an explicit plan and data-protection decision.
+- No Vercel/Supabase project was created and no deployment was performed. Current app environment names are `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; the service-role key must never be exposed to browser code.
+- Sources: https://vercel.com/docs/postgres, https://vercel.com/docs/storage, https://supabase.com/pricing, https://supabase.com/docs/guides/getting-started/quickstarts/nextjs.
+- **Next:** Owner creates/configures the Supabase project, applies the migration, then supplies only non-secret deployment settings in Vercel; build a server reservation workflow before accepting real guest data.
+
+
+## Free Neon comparison for real booking deployment (2026-12-13)
+
+- Owner selected the goal of accepting real reservation submissions and asked how Neon compares before confirming the free-tier reliability trade-off.
+- Reviewed official Neon pricing (updated 2026-12-08), Neon region guidance, Vercel's Neon Marketplace entry, and Supabase's production checklist.
+- Neon Free currently lists 1 GB database and 5 GB object storage per project, 100 CU-hours, 60k MAU, and automatic scale-to-zero after 5 minutes; it has a 6-hour history window and no scheduled snapshots. Supabase Free has a 500 MB database and 1 GB file storage, may pause after 7 days of low activity, and has no downloadable database backups.
+- Neon may offer larger free quotas and avoid Supabase's inactivity pause, but its compute cold-starts after idle time. It is not a drop-in replacement here: current CMS code uses Supabase Auth, Data API/RLS, and Storage; switching providers requires rewriting those integrations and validating private upload/access policies.
+- No provider was selected or cloud resource created. Real guest data remains blocked pending owner choice and an explicit acceptance of free-tier availability/recovery limits. The current reservation form still uses localStorage.
+- Sources: https://neon.com/pricing, https://neon.com/docs/introduction/regions, https://vercel.com/marketplace/neon, https://supabase.com/docs/guides/deployment/going-into-prod.
+- **Next:** Owner chose Neon and accepted the Free-tier availability and recovery limitations; migrate the existing CMS and local reservation demo to a secure Neon-backed implementation.
+
+
+## Neon selection and integration research (2026-12-13)
+
+- **Owner choice:** Neon is selected for the Vercel production target. The owner explicitly accepts the Free-tier availability and recovery limitations. This supersedes the earlier Supabase provider decision; no cloud project or deployment has been created.
+- **Research:** Reviewed official Neon docs for Managed Better Auth's Next.js server SDK, auth API routing and production checklist, Neon Object Storage, private/public bucket access, S3 credentials, and current Free-tier limits.
+- **Architecture direction:** Move privileged Postgres access behind server APIs; use Neon Managed Better Auth for the single owner login; serve published menu/CMS data publicly but keep draft content and all reservation details behind owner authorization; store public site images in a public-read bucket and transfer evidence in a separate private bucket with short-lived owner-only reads.
+- **Safety gates:** Do not create real owner credentials or cloud resources. Keep public booking submission disabled until the owner configures the real deposit amount, valid arrival-time slots, and maximum party size; requests remain pending until manual manager review.
+- **Working tree:** The previous Supabase CMS, project scaffold, and related files are already uncommitted. Preserve those edits while replacing the Supabase integration.
+- **Exact next action:** Implement the Neon schema, server auth/database/storage helpers, and API routes, then migrate the public CMS context and admin UI from direct Supabase calls to those server endpoints.
+
+
+## Neon migration completion and production-readiness checks (2026-12-13)
+
+- **Architecture correction:** Managed Better Auth was researched but not implemented. Its current SDK requires Next.js 16; the project stays on Next.js 15 and uses the locally implemented single-owner scrypt credential and signed HttpOnly session instead. No owner credentials are generated or stored by the agent.
+- **Implementation:** Completed Neon schema/API/content migration, protected CMS and reservation workflows, public/private object-storage handling, and owner setup guide. Reservation intake stays disabled until complete approved settings and required server configuration are present; requests require manual deposit review before confirmation.
+- **Hardening:** Added bounded streaming multipart parsing, 4 MiB media and 500 KiB evidence limits, non-cacheable private evidence redirects, stricter public reservation readiness checks, and server-side-only database/storage access.
+- **Dependency audit:** `npm audit --omit=dev` identified high-severity Zod v3 advisory GHSA-mrhx-c7xc-m3w5. Upgraded to Zod v4.6.7 and confirmed the supported schemas still typecheck and test.
+- **Documentation:** Reconciled `PROJECT_STATE.md`, `DECISION_LOG.md`, and `docs/admin/NEON_SETUP.md` with the selected Neon architecture and pending owner-controlled cloud setup. Verified current Neon CLI, Object Storage, region, and Vercel function documentation.
+- **Validation:** `npm run typecheck`, `npm test` (9/9), `npm run build`, and `npm audit --omit=dev` pass. Tests include reservation-disabled/no-local-storage behavior, server submission, and multipart request size enforcement.
+- **Limitations:** No Neon/Vercel project or secret exists in this workspace; actual SQL execution, login, bucket access control, live uploads, deployed preview, and production behavior remain unverified. No commit, push, or deployment was performed.
+- **Exact next action:** Owner follows `docs/admin/NEON_SETUP.md` to create/link the Neon project, deploy buckets, apply the schema, and run synthetic local validation. Only then configure Vercel Preview/Production variables and deploy a preview; keep reservations disabled until the unresolved business and privacy rules are approved.

@@ -36,7 +36,10 @@
 | 2026-12-13 | Migration process | Read and apply `MIGRATION.md` before further UI work; audit first, implement after approval | Confirmed by owner instruction | `AUDIT.md` delivered; Phase 2 implementation is approved to start |
 | 2026-12-13 | Migration Phase 2 | Owner approved starting Phase 2 | Confirmed | Next.js stack, parity checklist, and visual direction accepted; scaffolding may begin after the current contrast fix is visually confirmed |
 | 2026-12-13 | Cost constraint | Free tools and services only | Confirmed | No paid plans, Motion+ components, or GSAP Club plugins |
-| 2026-12-13 | Admin editability | Admin can change menu images, prices, and the deposit amount | Reconfirmed | The local demo covers these; a production admin still requires an approved backend and authentication |
+| 2026-12-13 | Admin editability | Admin can change menu images, prices, and the deposit amount | Reconfirmed | The local demo covers these; the later secure-admin decision supersedes the earlier backend-approval limitation |
+| 2026-12-13 | Secure admin backend | Use Supabase Auth, PostgreSQL, row-level security, and Storage for the owner CMS | Superseded 2026-12-13 | The owner later selected Neon for the production backend; no Supabase cloud project was created |
+| 2026-12-13 | Hosting target | Owner plans to deploy the Next.js site on Vercel | Confirmed intent | Not deployed yet; provider selection is superseded by the Neon decision below |
+| 2026-12-13 | Production backend provider | Use Neon for the production database/auth/storage migration and accept the Free-tier availability and recovery limitations | Confirmed | Supersedes the Supabase backend selection. No Neon project, credentials, migration, real guest-data processing, or deployment has been created |
 
 ## Open questions
 
@@ -54,7 +57,8 @@
 - [x] Default language: Arabic (confirmed 2026-12-12).
 - [x] Prototype photography: licensed stock (confirmed 2026-12-12); final owned/licensed photography still open.
 - [ ] Numeral style for prices (Western Arabic digits proposed) and Arabic typography details.
-- [ ] Number of admins and role differences.
+- [x] One owner account with full CMS access confirmed; additional staff/roles remain open.
+- [x] Neon selected for the Vercel production target; free-tier risk acceptance recorded.
 - [ ] Notifications to manager and guest (WhatsApp, SMS, email, or on-screen only).
 - [ ] Confirm the exact address spelling; the map pin and short link are now supplied. Social links, domain, and launch budget remain open.
 
@@ -71,4 +75,4 @@
 - Use a private admin-only reservation inbox; no public reservation listing or tracking by sequential ID.
 - Archive ordinary menu items rather than permanently deleting them.
 - Use CSS-first transitions and keep the first menu content visible immediately.
-- Proposed stack: Next.js + TypeScript + Supabase + Vercel, pending pricing and architecture review.
+- Proposed technical implementation: Next.js server-side APIs + Neon Postgres + Neon Object Storage + Vercel, with a server-only scrypt-hashed owner credential and signed session for the confirmed single-owner scope. This auth approach is an engineering choice, not a separate owner selection; cloud setup and deployment still require owner action.

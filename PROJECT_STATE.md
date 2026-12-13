@@ -4,9 +4,9 @@
 
 **Last updated:** 2026-12-13
 
-**Project phase:** “Gold Hour” local prototype built / migration audit delivered / map + motion QA passed / Phase 2 awaits owner approval and remaining policy inputs
-**Production implementation:** Not started. Local prototype allowed; deployment, domain, and paid services are not approved.  
-**Repository:** Private `https://github.com/Bavleyhesham8/4you-cafe-restaurant` — verified on `main` (run `git log -1` for latest). Pushes use remote `4you`; the legacy `origin` is broken.
+**Project phase:** Neon/Vercel production preparation. The local Next.js app now has a Neon-backed owner CMS and reservation API; real booking intake remains disabled until owner settings are approved.
+**Production implementation:** Code and setup instructions are local only. No Neon project, credentials, schema application, Vercel project configuration, or deployment has been created.
+**Repository:** `redesign` at `6fbedc6` before this uncommitted work. `4you` points to the owner-designated repository; `origin` remains the separate `bevo80/4you_cafe` remote. No commit or push was made.
 
 ## Current status
 
@@ -36,10 +36,15 @@
 - [x] Scroll reveals, signature spotlight, desktop photo parallax, and cross-document route transition implemented with reduced-motion overrides.
 - [x] Lighthouse 100 accessibility, 100 best practices, and 100 SEO with zero flagged failures on home, menu, and reserve.
 - [x] Migration Phase 1 audit delivered in `AUDIT.md`; no migration code, branch, or dependency was created.
+- [x] Migration Phase 2 parity port completed on `redesign` branch (Next.js 15 App Router + TypeScript strict + Tailwind v4 + Motion + GSAP; `tsc --noEmit`, 6 Vitest parity tests, and `next build` all pass).
+- [x] Phase 3 UI primitives (`Button`, `Card`, `EmptyState`), `MotionConfig reducedMotion="user"`, page transition template, and desktop-only lazy-loaded GSAP ScrollTrigger storytelling completed on `redesign`.
+- [x] Scroll/header progress, rAF-throttled menu scroll spy, fine-pointer-only plate motion, reduced-motion-aware scrolling, and reservation submit/result state polish applied on `redesign`.
+- [x] Signature dish cards enter alternately from each side with mobile-scaled travel and rotation settling; map/location content uses the same lightweight reveal plus a compact gold bottom ornament.
+- [ ] Phase 4 live browser Lighthouse & RTL/LTR visual verification (1440/390/320 px) on `redesign`.
 - [ ] Owner visual sign-off on the prototype.
-- [ ] Owner approval of the Phase 2 Next.js stack, parity checklist, and visual direction.
-- [ ] Deposit amount, opening hours/time slots, cancellation policy, admin roles/auth, contact-number publication approval, numeral style, and final photography still required.
-- [ ] Production stack decision and implementation.
+- [x] Owner approval of the Phase 2 Next.js stack, parity checklist, and visual direction.
+- [ ] Deposit amount, opening hours/time slots, cancellation policy, additional staff roles, contact-number publication approval, numeral style, and final photography still required.
+- [x] Owner CMS and server-backed reservation workflow migrated from Supabase to Neon Postgres/Object Storage; cloud configuration and migration execution remain pending.
 - [ ] Replace the legacy broken `origin` remote with the verified repository (owner approval required).
 
 ## Confirmed owner information
@@ -88,7 +93,7 @@
 - Instructions, data status, and pre-launch checklist: `prototype/README.md`.
 - Image/font/menu provenance and licensing limits: `prototype/CREDITS.md`.
 - Visual evidence: `research/prototype-review/` plus local `tmp/proto/` captures (not part of production).
-- The reservation flow is a client-side simulation: no network submission or notifications. Demo requests are stored in this browser's localStorage and are intended for synthetic testing only.
+- The legacy static prototype reservation flow is a client-side simulation with localStorage and no notifications. The newer Next.js app uses the server-backed Neon workflow described in the current checkpoint.
 
 ## Reference research
 
@@ -98,12 +103,21 @@
 - ThemeForest preview URLs were blocked by a Cloudflare verification page; public vendor demos were used instead. No bypass was attempted.
 - Reference evidence lives under `tmp/ref/` and is not committed. Reports contain the observed conclusions and local paths.
 
+## Current checkpoint — Neon CMS and production preparation (2026-12-13)
+
+- Replaced the prior Supabase integration with Neon Postgres, Neon Object Storage, server API routes, and a single-owner scrypt password hash plus signed HttpOnly session. Managed Better Auth was researched but not adopted because its current SDK requires Next.js 16; the project remains on Next.js 15.
+- CMS supports bilingual site content, category/dish editing and publishing, photo uploads, business details, and reservation settings/inbox. Public content omits unpublished entries and hides deposit details unless reservation settings and server configuration are complete.
+- Reservation requests are server-submitted, rate-limited, and stored as `pending_verification`; the manager must manually verify the deposit before confirmation. Evidence is stored privately and accessed only through a short-lived owner-authorized URL. Intake remains disabled by default.
+- Request bodies are capped while streaming; media uploads are limited to 4 MB, and evidence uploads to 500 KB. Production Zod dependency updated to patched v4.6.7; `npm audit --omit=dev` reports zero vulnerabilities.
+- Validation: `npm run typecheck`, `npm test` (9/9), `npm run build`, and `npm audit --omit=dev` pass. Actual Neon database, bucket permissions, owner login, live uploads, and Vercel deployment are unverified because no cloud project or credentials exist.
+- The menu seed data and placeholder photography still require owner verification. Do not enable real booking intake before the owner confirms the business rules and privacy/retention policy.
+
 ## Open owner questions (do not ask confirmed questions again)
 
 - Deposit amount per reservation (currency is confirmed as EGP).
 - Opening hours, weekly closure, bookable time slots/capacity, booking duration, lead time, cancellation/refund policy.
 - Numeral style for prices (Western Arabic digits proposed) and Arabic typography details.
-- Number of admins, role differences, authentication expectations, and which settings each role may edit.
+- Additional staff roles and permissions (one owner account with full CMS access is confirmed).
 - Notifications to manager and guest (WhatsApp, SMS, email, or on-screen only).
 - Confirm the business contact digit string `0120445558401002041538`, its split, and whether the numbers plus receiving number `01039052308` may be published.
 - Final photography source and rights; replacement of prototype stock images.
@@ -113,12 +127,12 @@
 
 ## Current next actions
 
-1. Owner reviews the local prototype visually and signs off or requests changes, including the new map and motion.
-2. Owner approves or rejects the Phase 2 proposal in `AUDIT.md`: Next.js stack, parity checklist, and visual direction.
-3. Collect the remaining business inputs: deposit amount, hours/slots/capacity, cancellation policy, admin roles/auth, contact publication, numeral style, final photography.
-4. After Phase 2 approval, create `redesign`, port parity first, then redesign/motion; keep the static prototype runnable.
-5. Obtain approval to point `origin` at the verified private repository.
-6. Keep decisions and evidence in the repository, not chat.
+1. Owner creates a Neon Free project in a supported Object Storage region, links the intended production branch with the Neon CLI, reviews the target, and provisions the declared buckets.
+2. Owner applies the SQL migration, verifies the source menu and prices, then seeds the database using `npm run db:seed`.
+3. Owner creates local/Vercel server-only environment variables and verifies owner login, CMS edits, uploads, and disabled reservation state using synthetic data.
+4. Owner connects the approved private repository to Vercel, configures Preview/Production variables for separate Neon branches, then deploys a preview and verifies it before any production release.
+5. Before enabling reservations, owner confirms deposit, transfer methods/number, hours/slots, maximum party size, capacity/lead-time rules, cancellation/refund policy, notifications, and privacy/retention.
+6. Keep decisions and evidence in the repository; do not share secrets or guest data in chat.
 
 ## Frontend toolkit discovery checkpoint (2026-12-12)
 
@@ -171,7 +185,7 @@
 - Follow-up visual fix: the footer medallion now uses a display copy of the supplied logo with its near-black background made transparent, so the circular frame does not show a rectangular patch or crop the artwork. The owner-provided source remains unchanged. Public page footers now use a new softly blurred warm interior photo. Asset source is linked in `prototype/CREDITS.md`; Unsplash license re-verification remains required before publication.
 - **Next action:** owner reviews the local admin and public pages on desktop/mobile, then test payer-phone/proof toggle modes and manual booking status changes.
 
-## Handoff snapshot
+## Handoff snapshot (historical, 2026-12-12)
 
 ```text
 CURRENT PHASE: "Gold Hour" local prototype plus browser-only admin/reservation inbox / owner review pending
@@ -250,3 +264,18 @@ DO NOT REPEAT: Confirmed brand direction, approved "Gold Hour", languages/Arabic
 - Assets and internal page links use `?v=20261213k`. The open-nav “Book a table” CTA was fixed from ~1.6:1 to 10.49:1 contrast. All changes are uncommitted and **not deployed**; the Vercel preview still reflects `fbb2a62`, so it must not be used to review the map, motion, or reservation-form fixes. Local preview requires HTTP: `python -m http.server 4173` from the repo root.
 - Local caching caveat: `python -m http.server` sends no `Cache-Control`, so Chrome can reuse stale HTML/assets after edits. Hard-reload (Ctrl+F5) or add a query string. This does not affect Vercel.
 - Exact next action: owner reviews the local prototype, then approves or rejects the Phase 2 stack/parity/visual direction in `AUDIT.md`.
+
+## Current handoff — Neon/Vercel production preparation
+
+```text
+CURRENT PHASE: Neon/Vercel production preparation; local CMS and reservation APIs implemented
+LAST COMPLETED CHECKPOINT: Neon integration typecheck, 9 tests, production build, and production dependency audit pass
+CURRENT BRANCH / COMMIT: redesign @ 6fbedc6 (current changes uncommitted)
+WORKING TREE: Existing uncommitted project work plus Neon migration changes; preserve all changes
+ACTIVE REFERENCE / FEATURE: Neon Postgres/Object Storage setup and Vercel deployment; booking intake is disabled by default
+FILES TO READ NEXT: AGENTS.md, OWNER_DECISIONS.md, docs/admin/NEON_SETUP.md, neon/migrations/20261213000100_owner_cms.sql
+BLOCKERS: No owner-created Neon/Vercel projects, credentials, SQL migration execution, live storage validation, or deployment; business booking and privacy rules remain unresolved
+OWNER INPUT NEEDED: Create the cloud resources and private env values; verify menu data; confirm deposit, time/capacity, cancellation, notification, and retention rules
+EXACT NEXT ACTION: Follow docs/admin/NEON_SETUP.md through Neon project linking, bucket provisioning, schema application, and synthetic local verification; do not deploy or enable real bookings until owner-approved settings are ready
+DO NOT REPEAT: Rebuild the CMS/API, invent prices/descriptions/policies, create cloud resources, share credentials in chat, or process real booking/evidence data
+```
